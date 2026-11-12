@@ -1,91 +1,147 @@
 ---
-import MainHead from '../components/MainHead.astro';
-import Button from '../components/Button/index.jsx';
-import Footer from '../components/Footer/index.jsx';
-import Nav from '../components/Nav/index.jsx';
+// Layout for the Markdown project write-ups in src/pages/project/.
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 
 const { content } = Astro.props;
+const tags: string[] = content.tags ?? [];
+const links: { label: string; href: string }[] = content.links ?? [];
 ---
 
-<html lang={content.lang || 'en'}>
-	<head>
-		<MainHead title={content.title} description={content.description} />
-		<style lang="scss">
-			.hero {
-				padding: 8rem;
-				display: flex;
-				background-color: var(--t-fg);
-				background-repeat: no-repeat;
-				background-size: cover;
-				min-height: 25vw;
-				color: white;
-				flex-direction: column;
-				align-items: center;
-				justify-content: center;
-			}
-
-			.tag {
-				margin-left: 0.5em;
-				margin-right: 0.5em;
-				text-transform: uppercase;
-
-				&:nth-of-type(1n) {
-					color: var(--c-green);
-				}
-				&:nth-of-type(2n) {
-					color: var(--c-orange);
-				}
-				&:nth-of-type(3n) {
-					color: var(--c-blue);
-				}
-				&:nth-of-type(4n) {
-					color: var(--c-pink);
-				}
-			}
-
-			.title {
-				font-size: var(--f-u10);
-				font-weight: 900;
-				text-transform: uppercase;
-				letter-spacing: 0.0625em;
-			}
-
-			.leadIn {
-				color: var(--t-bg);
-				background-color: var(--t-fg);
-			}
-
-			.tagline {
-				font-weight: 300;
-				font-size: var(--f-u3);
-				line-height: 1.5;
-			}
-
-			.content {
-				font-size: var(--f-u1);
-				line-height: 2.2;
-			}
-		</style>
-	</head>
-	<body>
-		<Nav />
-		<header style={`background-image:url(${content.img})`} class="hero">
-			<h1 class="title">{content.title}</h1>
+<BaseLayout
+	title={`${content.title} | Maurer Krisztián`}
+	description={content.description}
+	image={content.img}
+	imageAlt={content.title}
+	type="article"
+	lang={content.lang || 'en'}
+>
+	<article>
+		<header class="post-head">
+			<div class="container narrow">
+				<a class="back" href="/#projects"><Icon name="arrow-left" size={16} /> All projects</a>
+				{tags.length > 0 && (
+					<ul class="chips">
+						{tags.map((tag) => <li class="chip">{tag}</li>)}
+					</ul>
+				)}
+				<h1>{content.title}</h1>
+				{content.description && <p class="lead">{content.description}</p>}
+				{links.length > 0 && (
+					<div class="btn-row">
+						{links.map((link, index) => (
+							<a
+								class={`btn btn--sm ${index === 0 ? 'btn--primary' : 'btn--ghost'}`}
+								href={link.href}
+								target="_blank"
+								rel="noopener"
+							>
+								{link.label} <Icon name="external" size={15} />
+							</a>
+						))}
+					</div>
+				)}
+			</div>
+			{content.img && (
+				<div class="container cover-wrap">
+					<img class="cover" src={content.img} alt="" loading="eager" />
+				</div>
+			)}
 		</header>
-		<div class="leadIn">
-			<div class="wrapper pt8 pb8 mb8 tac">
-				{content.tags.map((t) => <span class="tag">{t}</span>)}
-				<h3 class="tagline">{content.description}</h3>
+
+		<div class="container narrow">
+			<div class="prose">
+				<slot />
 			</div>
 		</div>
-		<div class="wrapper wrapper__readable">
-			<div class="content"><slot /></div>
+
+		<div class="container narrow">
+			<footer class="post-foot">
+				<a class="btn btn--ghost" href="/#projects"><Icon name="arrow-left" /> More projects</a>
+				<a class="btn btn--ghost" href="/contact">
+					Get in touch <Icon name="arrow-right" />
+				</a>
+			</footer>
 		</div>
-		<footer class="tac mt6">
-			<a href="/projects">
-				<Button>View More</Button>
-			</a>
-		</footer>
-		<Footer />
-	</body>
-</html>
+	</article>
+</BaseLayout>
+
+<script>
+	// Code blocks and tables can scroll sideways; make them reachable with the keyboard.
+	document.querySelectorAll('.prose pre, .prose table').forEach((element) => {
+		if (element.scrollWidth > element.clientWidth) {
+			element.setAttribute('tabindex', '0');
+		}
+	});
+</script>
+
+<style>
+	.narrow {
+		max-width: calc(820px + var(--gutter) * 2);
+	}
+
+	.post-head {
+		padding-top: clamp(40px, 6vw, 72px);
+		background: radial-gradient(800px 400px at 85% 0%, var(--glow-cool), transparent 70%);
+	}
+
+	.back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-bottom: 1.5rem;
+		color: var(--text-muted);
+		font-size: 0.9rem;
+		text-decoration: none;
+	}
+
+	.back:hover {
+		color: var(--accent-strong);
+	}
+
+	h1 {
+		margin-top: 1rem;
+		font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.5rem);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.04em;
+	}
+
+	.lead {
+		margin-top: 1rem;
+		color: var(--text-muted);
+		font-size: var(--fs-lead);
+	}
+
+	.btn-row {
+		margin-top: 1.5rem;
+	}
+
+	.cover-wrap {
+		max-width: calc(1040px + var(--gutter) * 2);
+		margin-top: clamp(2rem, 4vw, 3rem);
+	}
+
+	.cover {
+		width: 100%;
+		max-height: 520px;
+		object-fit: cover;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--bg-raised);
+	}
+
+	.prose {
+		padding-block: clamp(2.5rem, 5vw, 4rem);
+	}
+
+	.post-foot {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-top: 2rem;
+		padding-bottom: clamp(3rem, 6vw, 5rem);
+		border-top: 1px solid var(--line);
+	}
+</style>

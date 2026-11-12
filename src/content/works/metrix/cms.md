@@ -1,16 +1,9 @@
 ---
-layout: ../../../layouts/project.astro
-title: CMS
-client: Self
-publishDate: 2020-03-02 00:00:00
-img: /assets/project/Maurer_Krisztián_cms.png
-description: |
-  Jeweler, factory, customer cms.
-tags:
-  - TypeScript
-  - Nestjs
-  - Angular
-  - Docker
+title: Content management system
+icon: layers
+description: A CMS used by the company's jewelers, its factory and its customers.
+tags: [TypeScript, NestJS, Angular, Docker]
+order: 8
 ---
 
-Jeweler, factory, customer cms.
+Jeweler, factory, customer CMS.

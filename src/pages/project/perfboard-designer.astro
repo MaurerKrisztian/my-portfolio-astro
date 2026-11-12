@@ -1,0 +1,880 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import {
+	PERFBOARD_APP_URL,
+	PERFBOARD_GUIDE_URL,
+	PERFBOARD_MCP_URL,
+	PERFBOARD_REPO_URL,
+	exampleBoards,
+} from '../../lib/perfboard';
+
+const base = '/assets/project/perfboard-designer';
+const [, blinker] = exampleBoards;
+
+const clips = [
+	{ id: 'wires', title: 'Wires the way you solder them', text: 'Press W, click one pin, then the other. Empty holes on the way bend the wire.', w: 832, h: 520 },
+	{ id: 'view3d', title: 'One click to 3D', text: 'Orbit the finished board, jump to angled, top or bottom views, export a .glb.', w: 960, h: 600 },
+	{ id: 'nets', title: 'Live nets', text: 'See which pins every wire joins and light a net up on the board.', w: 832, h: 520 },
+	{ id: 'strips-cuts', title: 'Stripboard cuts', text: 'Cut a strip at any hole, for example under a DIP chip, and click again to mend it.', w: 960, h: 562 },
+	{ id: 'polarity', title: 'Catches backwards parts', text: 'LEDs and electrolytic capacitors in the wrong way round are flagged on the supply rails.', w: 960, h: 600 },
+	{ id: 'save-share', title: 'Share a board as a link', text: 'The whole project travels inside the link. No account, no upload.', w: 960, h: 600 },
+];
+
+const pairs = [
+	{
+		from: { src: `${base}/hero-board.webp`, w: 1440, h: 960, alt: 'The 2D layout of a board with an Arduino Nano, an NE555, a 74HC14, a 74HC595, LEDs and a potentiometer on a perfboard', label: '2D layout' },
+		to: { src: `${base}/hero-3d.webp`, w: 1440, h: 792, alt: 'The same board rendered in 3D', label: '3D view' },
+	},
+	{
+		from: { src: `${base}/editor-stripboard.webp`, w: 1920, h: 1200, alt: 'An NE555 LED blinker on a stripboard in the editor, with strip cuts under the chip', label: 'Stripboard in the editor' },
+		to: { src: `${base}/stripboard-copper-side.webp`, w: 1000, h: 621, alt: 'The copper side of the same stripboard in 3D, with the cuts and solder joints', label: 'Copper side in 3D' },
+	},
+];
+
+const internals = [
+	{
+		icon: 'layers',
+		title: 'One renderer, every output',
+		text: 'The editor canvas, PNG and SVG exports, project thumbnails, part icons and the MCP server’s pictures all come from one pure renderer. It has no DOM and no editor state, and draws through a small Painter interface with Canvas and SVG back ends.',
+	},
+	{
+		icon: 'file',
+		title: 'The project file is the contract',
+		text: 'Boards are saved as readable, versioned JSON in grid coordinates, and old files still open. Nets, supply rails and polarity checks are computed from the file alone, so the editor and outside tools always agree.',
+	},
+	{
+		icon: 'box',
+		title: '3D only when you ask for it',
+		text: 'The three.js viewer only reads the project file and is lazy-loaded, so the editor bundle stays small. It models solder joints and stripped wire ends, and exports the board as a .glb for Blender or CAD.',
+	},
+	{
+		icon: 'link',
+		title: 'Links that carry the board',
+		text: 'Share links put the whole project in the URL fragment, compressed with raw DEFLATE and base64url-encoded, so it never reaches a server. Optional short links are stored by a Cloudflare Worker.',
+	},
+	{
+		icon: 'bot',
+		title: 'An MCP server for AI agents',
+		text: 'Published on npm as perfboard-designer-mcp and hosted on Cloudflare Workers with Durable Objects. Agents look up parts and pins, place and route, validate against the netlist they meant, and show the board right in the chat.',
+	},
+	{
+		icon: 'pen',
+		title: 'Desktop-grade editing',
+		text: 'Undo and redo, multi-select, copy and paste, a context menu, keyboard shortcuts, notes on any hole, custom parts, and projects saved automatically in the browser.',
+	},
+];
+
+const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailwind CSS', 'Model Context Protocol', 'Cloudflare Workers', 'GitHub Pages'];
+---
+
+<BaseLayout
+	title="Perfboard Designer: case study | Maurer Krisztián"
+	description="Perfboard Designer, a side project by Maurer Krisztián: a free, open-source browser editor for perfboard and stripboard circuits, with a 3D preview, connectivity checks and an MCP server for AI assistants."
+	image="/assets/project/perfboard-designer/og-image.jpg"
+	imageAlt="A stereo audio amplifier on a perfboard in Perfboard Designer's 3D view"
+	type="article"
+>
+	<article>
+		<header class="cs-hero">
+			<div class="cs-holes dot-grid" aria-hidden="true"></div>
+			<div class="container">
+				<nav class="crumbs" aria-label="Breadcrumb">
+					<a href="/#projects">Projects</a>
+					<span aria-hidden="true">/</span>
+					<span aria-current="page">Perfboard Designer</span>
+				</nav>
+				<div class="cs-title">
+					<img src={`${base}/logo.png`} width="64" height="64" alt="" />
+					<h1>Perfboard Designer</h1>
+				</div>
+				<p class="cs-lead">
+					A side project from my electronics hobby: a free, open-source layout editor for perfboard and
+					stripboard circuits. Place real parts on a virtual hole grid, check what's connected, and see the
+					finished board in 3D before you solder.
+				</p>
+				<div class="btn-row">
+					<a class="btn btn--primary" href={PERFBOARD_APP_URL} target="_blank" rel="noopener">
+						Open the designer <Icon name="external" />
+					</a>
+					<a class="btn btn--ghost" href={PERFBOARD_REPO_URL} target="_blank" rel="noopener">
+						<Icon name="github" /> Source on GitHub
+					</a>
+					<a class="btn btn--ghost" href={PERFBOARD_MCP_URL} target="_blank" rel="noopener">
+						<Icon name="bot" /> MCP server
+					</a>
+				</div>
+				<dl class="meta">
+					<div>
+						<dt>Type</dt>
+						<dd>Side project · hobby</dd>
+					</div>
+					<div>
+						<dt>Role</dt>
+						<dd>Creator & maintainer</dd>
+					</div>
+					<div>
+						<dt>Timeline</dt>
+						<dd>2023 – present</dd>
+					</div>
+					<div>
+						<dt>License</dt>
+						<dd>Open source (ISC)</dd>
+					</div>
+				</dl>
+
+				<figure class="frame cs-shot">
+					<div class="frame-bar" aria-hidden="true">
+						<span class="lights"><i></i><i></i><i></i></span>
+						<span class="url">perfboarddesigner.com/app</span>
+					</div>
+					<img
+						src={`${base}/editor-perfboard.webp`}
+						width="1920"
+						height="1200"
+						alt="The Perfboard Designer editor with a stereo amplifier laid out on a perfboard: parts library on the left, the board in the middle and the live nets panel on the right"
+						fetchpriority="high"
+					/>
+				</figure>
+			</div>
+		</header>
+
+		<!-- Overview -->
+		<section class="section" aria-labelledby="overview-title">
+			<div class="container overview">
+				<div class="reveal">
+					<span class="eyebrow">Overview</span>
+					<h2 id="overview-title" class="section-title">Catch the mistake on screen, not at the soldering iron.</h2>
+				</div>
+				<div class="overview-text reveal">
+					<p>
+						Perfboard is how a lot of hobby circuits get built: a board full of holes, parts pushed through,
+						and wires soldered underneath. The layout is usually planned on paper or in your head, and
+						mistakes show up at the bench, where fixing one means desoldering.
+					</p>
+					<p>
+						Perfboard Designer moves that planning into the browser. You pick real parts from a library of
+						170+ components, from resistors and 555 timers to ESP32 dev boards and amplifier chips, place
+						them on a grid that matches your board, and draw jumper wires exactly where you'll solder them.
+						The editor works out what is connected as you go, flags what looks wrong, and renders the
+						finished board in 3D.
+					</p>
+					<p>
+						It needs no install and no account, and designs stay on your device. It's a hobby project that
+						many people use: I created it and maintain it in my spare time as open source, and other
+						developers <a href="https://perfboarddesigner.com/contributors/" target="_blank" rel="noopener">contribute to it</a>.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- In action -->
+		<section class="section" aria-labelledby="action-title">
+			<div class="container">
+				<div class="section-head reveal">
+					<div>
+						<span class="eyebrow">In action</span>
+						<h2 id="action-title" class="section-title">A quick tour</h2>
+						<p class="section-lead">Short clips recorded from the real editor.</p>
+					</div>
+					<a class="link-arrow" href={PERFBOARD_GUIDE_URL} target="_blank" rel="noopener">
+						Read the user guide <Icon name="external" />
+					</a>
+				</div>
+				<div class="clips">
+					{clips.map((clip) => (
+						<figure class="clip card reveal">
+							<div class="clip-media">
+								<video
+									src={`${base}/tour/${clip.id}.mp4`}
+									poster={`${base}/tour/${clip.id}.webp`}
+									width={clip.w}
+									height={clip.h}
+									muted
+									loop
+									playsinline
+									preload="none"
+									aria-label={clip.title}
+									data-autoplay
+								></video>
+							</div>
+							<figcaption>
+								<h3>{clip.title}</h3>
+								<p>{clip.text}</p>
+							</figcaption>
+						</figure>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- 2D to 3D -->
+		<section class="section" aria-labelledby="views-title">
+			<div class="container">
+				<div class="section-head reveal">
+					<div>
+						<span class="eyebrow">2D → 3D</span>
+						<h2 id="views-title" class="section-title">The layout you draw, the board you'll build</h2>
+						<p class="section-lead">
+							Every layout opens in a 3D model of the finished board: resistors with their colour bands,
+							chips with labeled pins and every jumper wire. Flip it over to check the copper side.
+						</p>
+					</div>
+				</div>
+				<div class="pairs">
+					{pairs.map((pair) => (
+						<div class="pair reveal">
+							<figure>
+								<img src={pair.from.src} width={pair.from.w} height={pair.from.h} alt={pair.from.alt} loading="lazy" decoding="async" />
+								<figcaption>{pair.from.label}</figcaption>
+							</figure>
+							<span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={22} /></span>
+							<figure>
+								<img src={pair.to.src} width={pair.to.w} height={pair.to.h} alt={pair.to.alt} loading="lazy" decoding="async" />
+								<figcaption>{pair.to.label}</figcaption>
+							</figure>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Live editor -->
+		<section class="section" id="try-it" aria-labelledby="try-title">
+			<div class="container">
+				<div class="section-head reveal">
+					<div>
+						<span class="eyebrow">Try it</span>
+						<h2 id="try-title" class="section-title">Use the real editor, right here</h2>
+						<p class="section-lead">
+							This loads the live app with a 555 LED blinker on stripboard. Drag parts, draw wires, then hit
+							3D view. It works best with a mouse.
+						</p>
+					</div>
+				</div>
+				<div class="embed frame reveal" data-embed data-src={blinker.href}>
+					<div class="frame-bar" aria-hidden="true">
+						<span class="lights"><i></i><i></i><i></i></span>
+						<span class="url">perfboarddesigner.com/app</span>
+					</div>
+					<div class="embed-stage">
+						<img
+							src={`${base}/editor-stripboard.webp`}
+							width="1920"
+							height="1200"
+							alt=""
+							loading="lazy"
+							decoding="async"
+						/>
+						<div class="embed-overlay">
+							<div class="launch">
+								<button type="button" class="btn btn--primary" data-embed-load>
+									<Icon name="play" /> Launch the live editor
+								</button>
+								<p>Loads perfboarddesigner.com in this page.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<p class="embed-note">
+					Prefer a full window?
+					<a href={blinker.href} target="_blank" rel="noopener">Open this board in a new tab</a>
+					or <a href={PERFBOARD_APP_URL} target="_blank" rel="noopener">start an empty one</a>.
+				</p>
+			</div>
+		</section>
+
+		<!-- Internals -->
+		<section class="section" aria-labelledby="internals-title">
+			<div class="container">
+				<div class="section-head reveal">
+					<div>
+						<span class="eyebrow">Under the hood</span>
+						<h2 id="internals-title" class="section-title">How it's built</h2>
+						<p class="section-lead">
+							TypeScript throughout: a React UI over an editor core that draws the board on an HTML5 canvas,
+							with no state library, bundled by Vite and served from GitHub Pages.
+						</p>
+					</div>
+				</div>
+				<ul class="internals reveal">
+					{internals.map((item) => (
+						<li class="card">
+							<span class="internal-icon" aria-hidden="true"><Icon name={item.icon} size={20} /></span>
+							<h3>{item.title}</h3>
+							<p>{item.text}</p>
+						</li>
+					))}
+				</ul>
+				<div class="stack reveal">
+					<span class="stack-label">Stack</span>
+					<ul class="chips">
+						{stack.map((item) => <li class="chip">{item}</li>)}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- Example boards -->
+		<section class="section" aria-labelledby="examples-title">
+			<div class="container">
+				<div class="section-head reveal">
+					<div>
+						<span class="eyebrow">Open a board</span>
+						<h2 id="examples-title" class="section-title">Example boards</h2>
+						<p class="section-lead">
+							Each link opens a copy of the board in the editor. The project travels in the link itself,
+							generated from the project file when this site was built.
+						</p>
+					</div>
+				</div>
+				<div class="examples">
+					{exampleBoards.map((board) => (
+						<a class="example card reveal" href={board.href} target="_blank" rel="noopener">
+							<img src={board.image} alt="" width="1000" height="620" loading="lazy" decoding="async" />
+							<div>
+								<h3>{board.name}</h3>
+								<p>{board.description}</p>
+								<span class="link-arrow">
+									Open in the editor <Icon name="external" />
+								</span>
+							</div>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+	</article>
+
+	<ContactCta />
+</BaseLayout>
+
+<style>
+	/* ---------- Header ---------- */
+	.cs-hero {
+		position: relative;
+		overflow: hidden;
+		padding-top: clamp(40px, 6vw, 72px);
+		border-bottom: 1px solid var(--line);
+		background: radial-gradient(900px 480px at 80% 0%, var(--glow-cool), transparent 70%),
+			radial-gradient(700px 400px at 0% 20%, rgba(243, 166, 91, 0.08), transparent 70%);
+	}
+
+	.cs-holes {
+		position: absolute;
+		inset: 0;
+		-webkit-mask-image: radial-gradient(ellipse 70% 50% at 70% 0%, #000, transparent 75%);
+		mask-image: radial-gradient(ellipse 70% 50% at 70% 0%, #000, transparent 75%);
+	}
+
+	.cs-hero .container {
+		position: relative;
+	}
+
+	.crumbs {
+		display: flex;
+		gap: 0.6rem;
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+	}
+
+	.crumbs a {
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+
+	.crumbs a:hover {
+		color: var(--accent-strong);
+	}
+
+	.cs-title {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+
+	.cs-title img {
+		width: clamp(48px, 6vw, 64px);
+		height: auto;
+		padding: 8px;
+		border: 1px solid var(--line-strong);
+		border-radius: 16px;
+		background: var(--bg-raised);
+	}
+
+	h1 {
+		font-size: var(--fs-hero);
+		font-weight: 800;
+		line-height: 1;
+		letter-spacing: -0.045em;
+	}
+
+	.cs-lead {
+		max-width: 60ch;
+		margin-top: 1.25rem;
+		color: var(--text-soft);
+		font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+	}
+
+	.cs-hero .btn-row {
+		margin-top: 2rem;
+	}
+
+	.meta {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		max-width: 860px;
+		margin: 2.5rem 0 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.meta div {
+		padding: 1rem 1rem 0 0;
+	}
+
+	.meta dt {
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.meta dd {
+		margin: 0.3rem 0 0;
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	/* Browser-window frame, shared by the header shot and the embed. */
+	.frame {
+		overflow: hidden;
+		margin: 0;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-lg);
+		background: #0e1116;
+		box-shadow: var(--shadow-lg), 0 0 80px -30px rgba(243, 166, 91, 0.25);
+	}
+
+	.frame-bar {
+		position: relative;
+		display: flex;
+		align-items: center;
+		height: 40px;
+		padding: 0 1rem;
+		border-bottom: 1px solid var(--line);
+		background: #12161c;
+	}
+
+	.lights {
+		display: flex;
+		gap: 7px;
+	}
+
+	.lights i {
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		background: #e36d5d;
+	}
+
+	.lights i:nth-child(2) {
+		background: #e8b04f;
+	}
+
+	.lights i:nth-child(3) {
+		background: #4bd793;
+	}
+
+	.url {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		padding: 0.2rem 0.9rem;
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--text-muted);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		white-space: nowrap;
+	}
+
+	.cs-shot {
+		margin-top: clamp(2.5rem, 5vw, 4rem);
+		margin-bottom: -1px;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	.cs-shot img {
+		width: 100%;
+	}
+
+	/* ---------- Overview ---------- */
+	.overview {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: clamp(2rem, 5vw, 4.5rem);
+	}
+
+	.overview-text p {
+		color: var(--text-soft);
+		font-size: 1.06rem;
+	}
+
+	.overview-text p + p {
+		margin-top: 1.1rem;
+	}
+
+	/* ---------- Clips ---------- */
+	.clips {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.clip {
+		margin: 0;
+		overflow: hidden;
+	}
+
+	.clip-media {
+		aspect-ratio: 16 / 10;
+		border-bottom: 1px solid var(--line);
+		background: #0e1116;
+	}
+
+	.clip video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.clip figcaption {
+		padding: 1rem 1.15rem 1.2rem;
+	}
+
+	.clip h3 {
+		font-size: 1rem;
+		font-weight: 700;
+	}
+
+	.clip p {
+		margin-top: 0.35rem;
+		color: var(--text-muted);
+		font-size: 0.9rem;
+		line-height: 1.55;
+	}
+
+	/* ---------- Pairs ---------- */
+	.pairs {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.pair {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.pair figure {
+		margin: 0;
+	}
+
+	.pair img {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: #0d1015;
+	}
+
+	.pair figcaption {
+		margin-top: 0.6rem;
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.arrow {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 1px solid var(--accent-line);
+		border-radius: 50%;
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+
+	/* ---------- Embed ---------- */
+	.embed-stage {
+		position: relative;
+		aspect-ratio: 16 / 10;
+		background: #0e1116;
+	}
+
+	.embed-stage > img,
+	.embed-stage :global(iframe) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	.embed-stage > img {
+		object-fit: cover;
+		filter: saturate(0.8) brightness(0.45);
+	}
+
+	.embed-overlay {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		padding: 1rem;
+	}
+
+	.launch {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 1.5rem 1.75rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-lg);
+		background: rgba(11, 13, 17, 0.86);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+		box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8);
+		text-align: center;
+	}
+
+	.launch p {
+		color: var(--text-muted);
+		font-size: 0.875rem;
+	}
+
+	.embed-note {
+		margin-top: 1rem;
+		color: var(--text-muted);
+		font-size: 0.925rem;
+	}
+
+	/* ---------- Internals ---------- */
+	.internals {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.internals li {
+		padding: 1.5rem;
+	}
+
+	.internal-icon {
+		display: inline-grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		margin-bottom: 1rem;
+		border: 1px solid var(--accent-line);
+		border-radius: 50%;
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+
+	.internals h3 {
+		font-size: 1.05rem;
+		font-weight: 700;
+	}
+
+	.internals p {
+		margin-top: 0.5rem;
+		color: var(--text-muted);
+		font-size: 0.925rem;
+		line-height: 1.6;
+	}
+
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-top: 2rem;
+	}
+
+	.stack-label {
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	/* ---------- Examples ---------- */
+	.examples {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.example {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+		overflow: hidden;
+		color: inherit;
+		text-decoration: none;
+		transition: transform 0.25s var(--ease-out), border-color 0.25s;
+	}
+
+	.example:hover {
+		transform: translateY(-3px);
+		border-color: var(--accent-line);
+		color: inherit;
+	}
+
+	.example img {
+		width: 100%;
+		height: 100%;
+		min-height: 180px;
+		object-fit: cover;
+		border-right: 1px solid var(--line);
+	}
+
+	.example div {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		padding: 1.4rem;
+	}
+
+	.example h3 {
+		color: var(--text);
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.example p {
+		color: var(--text-muted);
+		font-size: 0.9rem;
+	}
+
+	.example .link-arrow {
+		margin-top: auto;
+		font-size: 0.9rem;
+	}
+
+	/* ---------- Responsive ---------- */
+	@media (max-width: 1024px) {
+		.clips,
+		.internals {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.examples {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 800px) {
+		.overview {
+			grid-template-columns: 1fr;
+		}
+
+		.meta {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.pair {
+			grid-template-columns: 1fr;
+		}
+
+		.arrow {
+			justify-self: center;
+			transform: rotate(90deg);
+		}
+	}
+
+	@media (max-width: 640px) {
+		.clips,
+		.internals {
+			grid-template-columns: 1fr;
+		}
+
+		.launch {
+			padding: 0;
+			border: 0;
+			background: none;
+			box-shadow: none;
+		}
+
+		.launch p {
+			display: none;
+		}
+
+		.example {
+			grid-template-columns: 1fr;
+		}
+
+		.example img {
+			border-right: 0;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.url {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	// Tour clips play while they're on screen (unless the visitor prefers reduced motion).
+	const videos = document.querySelectorAll('video[data-autoplay]');
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (reduceMotion || !('IntersectionObserver' in window)) {
+		videos.forEach((video) => (video.controls = true));
+	} else {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					const video = entry.target;
+					if (entry.isIntersecting) {
+						video.muted = true;
+						video.play().catch(() => (video.controls = true));
+					} else {
+						video.pause();
+					}
+				}
+			},
+			{ threshold: 0.4 }
+		);
+		videos.forEach((video) => observer.observe(video));
+	}
+
+	// The live editor only loads when asked for.
+	document.querySelectorAll('[data-embed]').forEach((embed) => {
+		const button = embed.querySelector('[data-embed-load]');
+		const stage = embed.querySelector('.embed-stage');
+		button?.addEventListener('click', () => {
+			const iframe = document.createElement('iframe');
+			iframe.src = embed.getAttribute('data-src');
+			iframe.title = 'Perfboard Designer editor';
+			iframe.allow = 'fullscreen; clipboard-write';
+			stage.replaceChildren(iframe);
+			iframe.focus();
+		});
+	});
+</script>

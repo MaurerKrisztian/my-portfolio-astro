@@ -1,304 +1,553 @@
 ---
-import MainHead from '../components/MainHead.astro';
-import Button from '../components/Button/index.jsx';
-import Nav from '../components/Nav/index.jsx';
-import Footer from '../components/Footer/index.jsx';
-import DownloadBtn from '../components/download-btn/index.jsx';
-import PortfolioPreview from '../components/PortfolioPreview/index.jsx';
-import Icons from '../components/Icons/index.jsx';
-import Works from './works.astro';
-// Data Fetching: List all Markdown posts in the repo.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PerfboardSpotlight from '../components/PerfboardSpotlight.astro';
+import Experience from '../components/Experience.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { site, socials } from '../data/site';
+import { selectedProjects } from '../data/projects';
+import { getHomeArticles, DEVTO_PROFILE } from '../lib/devto';
 
-const featuredProjects = await Astro.glob('./project/featured/**/*.md');
+const articles = await getHomeArticles();
+
+const focus = [
+	{
+		icon: 'server',
+		title: 'Full-stack web development',
+		text: 'Node.js and NestJS APIs, Angular and React front-ends, MongoDB and Docker. My day job since 2020.',
+	},
+	{
+		icon: 'bot',
+		title: 'AI agents & agentic workflows',
+		text: 'Agents and workflows on local open-source models and Claude, with tool calling and MCP servers.',
+	},
+	{
+		icon: 'check',
+		title: 'Testing & developer tooling',
+		text: 'Testing frameworks, GitHub Actions, CLI tools and automation that take repetitive work off a team.',
+	},
+];
+
+const toolbox = [
+	{ name: 'Languages', icon: 'code', items: ['TypeScript', 'JavaScript', 'Python', 'HTML & SCSS'] },
+	{
+		name: 'Back end',
+		icon: 'server',
+		items: ['Node.js', 'NestJS', 'Express', 'REST APIs', 'Socket.IO', 'MongoDB', 'Redis', 'Job queues'],
+	},
+	{
+		name: 'Front end',
+		icon: 'monitor',
+		items: ['Angular', 'React', 'Vue', 'Astro', 'HTML5 Canvas', 'WebGL', 'three.js'],
+	},
+	{
+		name: 'AI & agents',
+		icon: 'bot',
+		items: [
+			'Agentic workflows',
+			'Tool / function calling',
+			'MCP servers',
+			'Claude',
+			'Ollama',
+			'Open-source models',
+			'OpenAI API',
+			'Embeddings & vector search',
+			'LLM benchmarking',
+		],
+	},
+	{
+		name: 'Testing, DevOps & tooling',
+		icon: 'terminal',
+		items: ['Testing frameworks', 'Docker', 'GitHub Actions', 'Linux servers', 'Git', 'Vite', 'Webpack', 'Swagger'],
+	},
+	{
+		name: 'Hobby: electronics',
+		icon: 'cpu',
+		items: ['Arduino', 'Raspberry Pi', 'ESP8266'],
+	},
+];
+
+const personJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: site.name,
+	url: site.url,
+	jobTitle: site.role,
+	address: { '@type': 'PostalAddress', addressCountry: 'HU' },
+	knowsAbout: ['TypeScript', 'Node.js', 'NestJS', 'Angular', 'React', 'AI agents', 'Model Context Protocol', 'Claude', 'Ollama'],
+	sameAs: socials.map((social) => social.href),
+};
 ---
 
-<html lang="en">
-	<head>
-		<MainHead
-			title="Maurer Krisztián: Personal Site"
-			description="Maurer Krisztián: Developer, Writer..."
-		/>
-		<style lang="scss">
-			$w-s: 750px;
+<BaseLayout jsonLd={personJsonLd} type="profile">
+	<!-- Hero -->
+	<section class="hero" aria-labelledby="hero-title">
+		<div class="hero-grid-bg dot-grid" aria-hidden="true"></div>
+		<div class="container hero-grid">
+			<div class="hero-copy">
+				<p class="status">
+					<span class="led" aria-hidden="true"></span>
+					{site.role} · {site.location}
+				</p>
+				<h1 id="hero-title">{site.name}</h1>
+				<p class="tagline">I build web applications and <span class="text-gradient">AI&nbsp;agents</span>.</p>
+				<p class="intro">
+					Full-stack developer since 2020: Node.js and NestJS APIs, Angular and React front-ends, MongoDB, Docker
+					and WebGL 3D. I also build AI agents and agentic workflows on local open-source models and Claude, and
+					I write about what I build on my <a href="/blog">blog</a>.
+				</p>
+				<div class="btn-row">
+					<a class="btn btn--primary" href="#projects">
+						See my work <Icon name="arrow-right" />
+					</a>
+					<a class="btn btn--ghost" href={site.cv} target="_blank" rel="noopener">
+						<Icon name="download" /> Download resume
+					</a>
+				</div>
+				<ul class="socials" aria-label="Profiles">
+					{socials.map((social) => (
+						<li>
+							<a href={social.href} target="_blank" rel="noopener me" aria-label={social.name} title={social.name}>
+								<Icon name={social.icon} size={20} />
+							</a>
+						</li>
+					))}
+					<li>
+						<a href={`mailto:${site.email}`} aria-label="Email" title="Email">
+							<Icon name="mail" size={20} />
+						</a>
+					</li>
+				</ul>
+			</div>
 
+			<div class="focus-panel card">
+				<h2 id="focus-title" class="focus-label">What I do</h2>
+				<ul class="focus-list">
+					{focus.map((item) => (
+						<li>
+							<span class="focus-icon" aria-hidden="true"><Icon name={item.icon} size={20} /></span>
+							<div>
+								<h3>{item.title}</h3>
+								<p>{item.text}</p>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</section>
 
-			.statImage {
-				height: 222px;
-				width: 600px;
-			}
-
-			.hero {
-				position: relative;
-				overflow: hidden;
-				min-height: 400px;
-
-				@media (min-width: $w-s) {
-					height: 45vw;
-				}
-			}
-
-			.img {
-				display: block;
-				width: 100%;
-				height: auto;
-			}
-
-			.gradient,
-			.gradient2 {
-				background-image: url('/assets/Maurer_Krisztián_mesh-gradient.jpg');
-				background-size: cover;
-				pointer-events: none;
-				mix-blend-mode: screen;
-				width: 100%;
-				height: 100%;
-				position: absolute;
-				top: 0;
-				left: 0;
-				z-index: 2;
-			}
-
-			.gradient2 {
-				mix-blend-mode: multiply;
-				background-size: cover;
-			}
-
-			.overlay {
-				position: absolute;
-				top: 0;
-				left: 0;
-				width: 100%;
-				height: 100%;
-				z-index: 10;
-				display: flex;
-				flex-direction: column;
-				align-items: flex-start;
-				justify-content: center;
-				padding-left: 2rem;
-
-				@media (min-width: $w-s) {
-					padding-left: 4rem;
-				}
-			}
-
-			.title {
-				font-weight: 900;
-				font-size: var(--f-u8);
-				margin-bottom: 0.5rem;
-				margin-top: 0;
-
-				@media (min-width: $w-s) {
-					font-size: var(--f-u12);
-				}
-			}
-
-			.grid {
-				display: grid;
-				grid-gap: 2rem;
-
-				@media (min-width: 1200px) {
-					grid-template-columns: 2fr 1fr;
-				}
-			}
-
-			.sectionTitle {
-				font-weight: 700;
-				font-size: var(--f-u8);
-				margin-top: 4rem;
-				margin-bottom: 2rem;
-			}
-
-			.role {
-				position: relative;
-				display: inline-block;
-				font-weight: 900;
-				color: var(--t-bg);
-				background-color: var(--t-fg);
-				padding: 0.25em 0.5em;
-				z-index: 2;
-
-				@media (min-width: $w-s) {
-					font-size: var(--f-u3);
-				}
-
-				+ .role {
-					margin-left: 1em;
-				}
-
-				&:nth-of-type(1) {
-					.invert {
-						background-color: var(--c-pink);
-					}
-				}
-
-				&:nth-of-type(2) {
-					.invert {
-						background-color: var(--c-blue);
-					}
-				}
-
-				&:nth-of-type(3) {
-					.invert {
-						background-color: var(--c-green);
-					}
-				}
-
-				&:hover {
-					.invert {
-						clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-					}
-				}
-			}
-
-			.invert {
-				position: absolute;
-				color: var(--t-fg);
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				width: 100%;
-				height: 100%;
-				top: 0;
-				left: 0;
-				pointer-events: none;
-				clip-path: polygon(0% 100%, 100% 100%, 100% 200%, 0% 200%);
-				transition: clip-path cubic-bezier(0.4, 0, 0.5, 1) 150ms;
-			}
-
-			.desc {
-				font-size: var(--f-u2);
-				margin-top: 1.5rem;
-				margin-bottom: 0;
-			}
-
-			.subtitle {
-				display: block;
-				font-weight: 400;
-				font-size: var(--f-d6);
-				letter-spacing: -0.0625em;
-			}
-
-			.bio {
-				line-height: 2;
-				margin-bottom: 2rem;
-
-				> span:first-of-type {
-					line-height: 1;
-					margin-bottom: 0.5em;
-					display: block;
-					font-weight: 700;
-					font-size: var(--f-u4);
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Nav />
-		<header class="hero">
-			<img
-				width="1600"
-				height="1131"
-				class="img"
-				src="/assets/Maurer_Krisztián_space.gif"
-				srcset="/assets/Maurer_Krisztián_space.gif 800w,/assets/Maurer_Krisztián_space.gif 1200w,/assets/Maurer_Krisztián_space.gif 1600w,/assets/Maurer_Krisztián_space.gif 2400w"
-				sizes="(max-width: 800px) 800px, (max-width: 1200px) 1200px, (max-width: 1600px) 1600px, (max-width: 2400px) 2400px, 1200px"
-			/>
-			<div class="gradient"></div>
-			<div class="gradient2"></div>
-			<div class="overlay">
-				<h1 class="title">
-					<small class="subtitle">The personal site of</small>Maurer Krisztián
-				</h1>
+	<!-- Personal projects -->
+	<section class="section" id="projects" aria-labelledby="projects-title">
+		<div class="container">
+			<div class="section-head reveal">
 				<div>
-					<a href="https://github.com/MaurerKrisztian" target="_blank"><span class="role">👩‍💻 Fullstack Developer <span class="invert">👩‍💻 Fullstack Developer</span></span>&nbsp;</a>
-					<a href="https://dev.to/maurerkrisztian" target="_blank"><span class="role">✏️ Writer <span class="invert">✏️ Writer</span></span></a>
+					<span class="eyebrow">Projects</span>
+					<h2 id="projects-title" class="section-title">Personal projects</h2>
+					<p class="section-lead">Things I build in my own time, all open source.</p>
 				</div>
-				<p class="desc">I'm a full stack developer & freelancer.</p>
-
-				<Icons></Icons>
+				<a class="link-arrow" href="https://github.com/MaurerKrisztian" target="_blank" rel="noopener">All projects <Icon name="external" /></a>
 			</div>
-		</header>
-		<main class="wrapper mt4 mb4">
-			<div class="grid">
-				<div class="section">
-					<h3 class="sectionTitle">About me</h3>
-									<p class="bio">
-						<span>Hello! 👋</span>I am Maurer Krisztián, a programming enthusiast who approaches software development with both passion and professionalism. I'm good at solving problems and can pick up new ideas and skills fast. I've taught myself a lot and have lots of real-world experience.
-					</p>
-
-					<DownloadBtn></DownloadBtn>
-
-					<!-- <p>
-						<a href="/about">Read more</a>
-					</p> -->
-				</div>
-				<div class="section">
-					<h3 class="sectionTitle">Contact Details</h3>
-					<p class="bio">
-
-						<p>🌎 Hungary</p>
-						<p>&#128222; +36305170406</p>
-						<p>📧 maurerkrisztian@gmail.com</p>
-					</p>
-				</div>
-				
-
-		</div>
-		<Works/>
-
-		<div class="grid">
-		<div class="section">
-			<h3 class="sectionTitle">Github stuffs</h3>
-			<p>This is just the sideprojects.</p>
-			<img class="statImage" src="https://github-readme-stats.vercel.app/api/top-langs?username=maurerkrisztian&show_icons=true&locale=en&layout=compact" alt="Maurer Krisztián" />
-			
-			<img class="statImage" src="https://github-readme-stats.vercel.app/api?username=maurerkrisztian&show_icons=true&locale=en" alt="Maurer Krisztián" />
-			
-			<img class="statImage" src="https://github-readme-streak-stats.herokuapp.com/?user=maurerkrisztian&" alt="Maurer Krisztián" />
-	
-		</div>
-
-		<div class="section">
-			<h3 class="sectionTitle">Languages and tools</h3>
-
-			<img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="Maurer Krisztián">
-
-			<h3>Backend:</h3>
-
-			<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/nestjs-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=Swagger&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/Socket.io-010101?&style=for-the-badge&logo=Socket.io&logoColor=white" alt="Maurer Krisztián">
-
-			<h3>Frontend:</h3>
-			<p> - Mainly: <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Maurer Krisztián"></p>
-			<img src="https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D" alt="Maurer Krisztián">
-
-			<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/Webpack-8DD6F9?style=for-the-badge&logo=Webpack&logoColor=white" alt="Maurer Krisztián">
-
-			<h3>IDE:</h3>
-			<img src="https://img.shields.io/badge/WebStorm-000000?style=for-the-badge&logo=WebStorm&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/Arduino_IDE-00979D?style=for-the-badge&logo=arduino&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/VSCode-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white" alt="Maurer Krisztián">
-
-			<h3>Communication:</h3>
-			<img src="https://img.shields.io/badge/Slack-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Maurer Krisztián">
-			<img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Maurer Krisztián">
-		</div></div>
-		<div class="section">
-			<h3 class="sectionTitle">Personal Projects</h3>
-			{featuredProjects.map((project) => <div style="margin: 12px"> <PortfolioPreview project={project} /></div>)}
-			<div class="tac mt4">
-				<a href="/projects">
-					<Button>View All</Button>
-				</a>
+			<PerfboardSpotlight />
+			<div class="short-grid reveal">
+				{selectedProjects.map((project) => <ProjectCard project={project} compact />)}
 			</div>
 		</div>
+	</section>
 
-		</main>
-		<Footer />
-	</body>
-</html>
+	<Experience />
+
+	<!-- About & toolbox -->
+	<section class="section" id="about" aria-labelledby="about-title">
+		<div class="container about-grid">
+			<div class="about-copy reveal">
+				<span class="eyebrow">About</span>
+				<h2 id="about-title" class="section-title">A hobby that became a profession.</h2>
+				<p>
+					Programming has always been a hobby for me, not just a job. I'm largely self-taught, I learn new
+					tools quickly, and I like problems that cut across layers: APIs and databases, interactive
+					front-ends, 3D in the browser, and AI agents that get real work done through tools.
+				</p>
+				<p>
+					Lately most of my experiments are about LLMs: agentic workflows, MCP servers and open-source models
+					running locally.
+				</p>
+				<dl class="facts">
+					<div>
+						<dt><Icon name="map-pin" size={16} /> Based in</dt>
+						<dd>{site.location}</dd>
+					</div>
+					<div>
+						<dt><Icon name="briefcase" size={16} /> Experience</dt>
+						<dd>Professional since 2020</dd>
+					</div>
+					<div>
+						<dt><Icon name="globe" size={16} /> Languages</dt>
+						<dd>Hungarian (native), English (B2)</dd>
+					</div>
+					<div>
+						<dt><Icon name="heart" size={16} /> Interests</dt>
+						<dd>AI agents, automation, clean code, electronics</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div class="toolbox card reveal">
+				<h3>Toolbox</h3>
+				{toolbox.map((group) => (
+					<div class="group">
+						<h4>
+							<Icon name={group.icon} size={16} />
+							{group.name}
+						</h4>
+						<ul class="chips">
+							{group.items.map((item) => <li class="chip">{item}</li>)}
+						</ul>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Blog -->
+	<section class="section" id="blog" aria-labelledby="blog-title">
+		<div class="container">
+			<div class="section-head reveal">
+				<div>
+					<span class="eyebrow">Blog</span>
+					<h2 id="blog-title" class="section-title">From the blog</h2>
+					<p class="section-lead">
+						I write about what I build and learn: side projects, TypeScript and AI tooling.
+					</p>
+				</div>
+				<a class="link-arrow" href="/blog">All posts <Icon name="arrow-right" /></a>
+			</div>
+			{articles.length > 0 ? (
+				<div class="article-grid reveal">
+					{articles.map((article, index) => <ArticleCard article={article} pinned={index === 0} />)}
+				</div>
+			) : (
+				<div class="writing-fallback card reveal">
+					<p>Read my posts about side projects, TypeScript and AI tooling on the blog.</p>
+					<div class="btn-row">
+						<a class="btn btn--ghost" href="/blog">Open the blog</a>
+						<a class="btn btn--ghost" href={DEVTO_PROFILE} target="_blank" rel="noopener">
+							<Icon name="devto" /> DEV.to
+						</a>
+					</div>
+				</div>
+			)}
+		</div>
+	</section>
+
+	<ContactCta />
+</BaseLayout>
+
+<style>
+	/* ---------- Hero ---------- */
+	.hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(56px, 8vw, 112px) clamp(64px, 8vw, 112px);
+		border-bottom: 1px solid var(--line);
+		background: radial-gradient(900px 520px at 88% 10%, var(--glow-warm), transparent 65%),
+			radial-gradient(900px 640px at 5% 100%, var(--glow-cool), transparent 70%);
+	}
+
+	.hero-grid-bg {
+		position: absolute;
+		inset: 0;
+		-webkit-mask-image: radial-gradient(ellipse 75% 70% at 65% 35%, #000 10%, transparent 75%);
+		mask-image: radial-gradient(ellipse 75% 70% at 65% 35%, #000 10%, transparent 75%);
+	}
+
+	.hero-grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		align-items: center;
+		gap: clamp(2.5rem, 5vw, 4.5rem);
+	}
+
+	.status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 999px;
+		background: rgba(15, 18, 23, 0.8);
+		color: var(--text-muted);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+	}
+
+	.led {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--green);
+		box-shadow: 0 0 0 3px var(--green-soft), 0 0 12px var(--green);
+	}
+
+	h1 {
+		margin-top: 1.4rem;
+		font-size: var(--fs-hero);
+		font-weight: 800;
+		line-height: 0.98;
+		letter-spacing: -0.045em;
+	}
+
+	.tagline {
+		margin-top: 1.25rem;
+		max-width: 22ch;
+		color: var(--text);
+		font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -0.025em;
+	}
+
+	.intro {
+		margin-top: 1.25rem;
+		max-width: 56ch;
+		color: var(--text-muted);
+		font-size: var(--fs-lead);
+	}
+
+	.hero-copy .btn-row {
+		margin-top: 2rem;
+	}
+
+	.socials {
+		display: flex;
+		gap: 0.4rem;
+		margin: 1.75rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.socials a {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border: 1px solid var(--line);
+		border-radius: 50%;
+		color: var(--text-muted);
+		transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+	}
+
+	.socials a:hover {
+		border-color: var(--accent-line);
+		background: var(--accent-soft);
+		color: var(--accent-strong);
+	}
+
+	/* What I do */
+	.focus-panel {
+		padding: clamp(1.25rem, 3vw, 1.85rem);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.focus-label {
+		margin-bottom: 0.5rem;
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.focus-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.focus-list li {
+		display: flex;
+		gap: 1rem;
+		padding-block: 1.15rem;
+	}
+
+	.focus-list li + li {
+		border-top: 1px solid var(--line);
+	}
+
+	.focus-list li:last-child {
+		padding-bottom: 0.25rem;
+	}
+
+	.focus-icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border: 1px solid var(--accent-line);
+		border-radius: 12px;
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+
+	.focus-list h3 {
+		font-size: 1.05rem;
+		font-weight: 700;
+	}
+
+	.focus-list p {
+		margin-top: 0.3rem;
+		color: var(--text-muted);
+		font-size: 0.925rem;
+		line-height: 1.6;
+	}
+
+	@media (max-width: 960px) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.tagline {
+			max-width: 28ch;
+		}
+	}
+
+	/* ---------- Projects & blog grids ---------- */
+	.short-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin-top: 1.25rem;
+	}
+
+	.article-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	@media (max-width: 1024px) {
+		.article-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		/* Three posts in two columns: the third one spans the row. */
+		.article-grid > :global(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (max-width: 700px) {
+		.short-grid,
+		.article-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* ---------- About ---------- */
+	.about-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		align-items: start;
+		gap: clamp(2rem, 5vw, 4.5rem);
+	}
+
+	.about-copy > p {
+		margin-top: 1.25rem;
+		color: var(--text-soft);
+		font-size: 1.05rem;
+	}
+
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1px;
+		margin: 2rem 0 0;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--line);
+	}
+
+	.facts div {
+		padding: 1rem 1.1rem;
+		background: var(--bg);
+	}
+
+	.facts dt {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.facts dt :global(svg) {
+		color: var(--accent);
+	}
+
+	.facts dd {
+		margin: 0.35rem 0 0;
+		color: var(--text);
+		font-size: 0.95rem;
+		font-weight: 500;
+	}
+
+	.toolbox {
+		padding: clamp(1.5rem, 3vw, 2rem);
+	}
+
+	.toolbox h3 {
+		font-size: 1.15rem;
+		font-weight: 700;
+	}
+
+	.group {
+		margin-top: 1.4rem;
+	}
+
+	.group h4 {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 0.7rem;
+		color: var(--text-muted);
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+
+	.group h4 :global(svg) {
+		color: var(--accent);
+	}
+
+	@media (max-width: 900px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.facts {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* ---------- Blog fallback ---------- */
+	.writing-fallback {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		padding: 1.5rem 1.75rem;
+		color: var(--text-muted);
+	}
+</style>

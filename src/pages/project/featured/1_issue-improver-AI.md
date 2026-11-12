@@ -3,13 +3,21 @@ layout: ../../../layouts/project.astro
 title: AI Issue Improver GitHub Action
 client: Self
 publishDate: 2020-03-02 00:00:00
-img: /assets/project/Maurer_Krisztian_issue-improver-ai-project.png
+img: /assets/project/Maurer_Krisztian_issue-improver-ai-project.webp
 description: |
   GitHub Action that improves GitHub issues using OpenAI GPT. (GitHub + DEV 2023 Hackathon)
 tags:
   - AI
-  - GitHub actions
-  - dev tool
+  - GitHub Actions
+  - OpenAI
+  - Developer tool
+links:
+  - label: Code
+    href: https://github.com/MaurerKrisztian/issue-improver-action
+  - label: GitHub Marketplace
+    href: https://github.com/marketplace/actions/clarify-and-improve-issues-with-openai-gpt
+  - label: Demo repository
+    href: https://github.com/MaurerKrisztian/issue-improver-action-demo
 ---
 
 GitHub Action that improves GitHub issues using OpenAI GPT. (GitHub + DEV 2023 Hackathon)
@@ -133,7 +141,7 @@ To create custom sections / prompts, simply create a JSON file (location is the 
 
 Additionally, you can add new custom sections to the `sections.custom` array within the configuration file.
 
-#### Example config:
+### Example config:
 ```json
 {
   "sections": {

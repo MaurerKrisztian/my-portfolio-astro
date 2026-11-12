@@ -7,9 +7,14 @@ img: /assets/project/sahpesprocejtbackground.webp
 description: |
   The goal of this project is to make a cool background with randomized shapes and to be customizable.
 tags:
+  - TypeScript
   - HTML Canvas
-  - UI
   - Animation
+links:
+  - label: Live demo
+    href: https://canvas-shapes-background.netlify.app/
+  - label: Code
+    href: https://github.com/MaurerKrisztian/CanvasShapesBackground
 ---
 
 The goal of this project is to make a cool background with randomized shapes and to be customizable.
@@ -82,7 +87,7 @@ I added a configurator with the demo: https://canvas-shapes-background.netlify.a
 I used HTML Canvas.
 
 I wanted to be easily extendable, so abstracted some thing:
-####  Animator: 
+### Animator:
 - it is responsible for setup every frame and call the modell update()
 
 ### Model: 

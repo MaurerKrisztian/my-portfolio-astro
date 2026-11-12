@@ -1,45 +1,16 @@
 ---
-import MainHead from '../components/MainHead.astro';
-import Footer from '../components/Footer/index.jsx';
-import Nav from '../components/Nav/index.jsx';
+// The about content lives on the home page; keep /about working as a redirect.
 ---
 
 <html lang="en">
 	<head>
-		<MainHead title="About | Maurer Krisztián" description="About Maurer Krisztián" />
-		<style lang="scss">
-			.heroImg {
-				max-height: 24rem;
-				object-fit: cover;
-				overflow: hidden;
-
-				img {
-					width: 100%;
-				}
-			}
-
-			.bio {
-				font-size: var(--f-u1);
-				line-height: 2;
-			}
-		</style>
+		<meta charset="UTF-8" />
+		<title>About | Maurer Krisztián</title>
+		<meta name="robots" content="noindex" />
+		<meta http-equiv="refresh" content="0; url=/#about" />
+		<link rel="canonical" href="https://maurerkrisztian.com/" />
 	</head>
 	<body>
-		<Nav />
-		<div class="wrapper">
-			<h1>Maurer Krisztián</h1>
-			<div class="heroImg">
-				<img
-					width="1400"
-					height="350"
-					src="https://images.unsplash.com/photo-1581977012607-4091712d36f9?auto=format&fit=crop&w=1400&h=350&q=75"
-					alt="Maurer Krisztián"
-				/>
-			</div>
-			<div class="bio wrapper wrapper__readable mt8">
-
-			</div>
-		</div>
-		<Footer />
+		<p>This page has moved to <a href="/#about">the About section</a>.</p>
 	</body>
 </html>

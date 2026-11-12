@@ -1,27 +1,31 @@
 ---
 layout: ../../../layouts/project.astro
-title: Chat app
+title: Real-time chat
 client: Self
 publishDate: 2020-03-02 00:00:00
 img: /assets/project/Maurer_Krisztián_chat.png
-description: Chat app
+description: A real-time chat with rooms, built on Express and Socket.IO.
 tags:
-- HTML Canvas
-- UI
-- Animation
+- Node.js
+- Express
+- Socket.IO
+- TypeScript
+links:
+- label: Code
+  href: https://github.com/MaurerKrisztian/SimpleChatApi
 ---
 
-#  Chat app
+A simple real-time chat with rooms.
 
-Simple chat with rooms
+<video src="/assets/video/Maurer_Krisztián_chatapp.webm" controls muted playsinline preload="metadata" aria-label="Chat app demo"></video>
 
-Setup:
+## Run it locally
 
 ```
 npm install
 npm run start-dev
 ```
-then open http://localhost:3000/
 
+Then open http://localhost:3000/.
 
-### live demo: https://simplechatapi-production.up.railway.app/
+Live demo: https://simplechatapi-production.up.railway.app/

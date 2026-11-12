@@ -1,0 +1,426 @@
+---
+import Icon from './Icon.astro';
+import { jobs } from '../data/experience';
+
+export interface Props {
+	headingLevel?: 'h1' | 'h2';
+}
+
+const { headingLevel = 'h2' } = Astro.props;
+const Title = headingLevel;
+// Keep the outline valid whether the section title is the page's h1 or an h2.
+const [JobTitle, Label, ItemTitle] = headingLevel === 'h1' ? ['h2', 'h3', 'h4'] : ['h3', 'h4', 'h5'];
+
+const byOrder = (a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99);
+const work = {
+	metrix: (await Astro.glob('../content/works/metrix/*.md')).sort(byOrder),
+	exitgame: [],
+};
+---
+
+<section class="section" id="experience" aria-labelledby="experience-title">
+	<div class="container">
+		<div class="section-head reveal">
+			<div>
+				<span class="eyebrow">Experience</span>
+				<Title id="experience-title" class="section-title">Where I've worked</Title>
+				<p class="section-lead">
+					Production web software since 2020, lately with AI agents and agentic workflows, plus a stint
+					building hardware for an escape room.
+				</p>
+			</div>
+			<a class="btn btn--ghost" href="/assets/cv.pdf" target="_blank" rel="noopener">
+				<Icon name="download" /> Download resume
+			</a>
+		</div>
+
+		<ol class="timeline">
+			{jobs.map((job) => (
+				<li class="job reveal">
+					<span class="pad" aria-hidden="true"></span>
+					<article class="card job-card">
+						<header class="job-head">
+							<div>
+								<JobTitle class="job-title">
+									{job.role}{' '}<span class="at">at {job.company}</span>
+								</JobTitle>
+								<p class="period">{job.period}</p>
+							</div>
+							{job.url && (
+								<a class="link-arrow" href={job.url} target="_blank" rel="noopener">
+									{job.urlLabel} <Icon name="external" size={15} />
+								</a>
+							)}
+						</header>
+
+						<p class="summary">{job.summary}</p>
+
+						{job.highlights.length > 0 && (
+							<ul class="highlights">
+								{job.highlights.map((item) => (
+									<li>
+										<Icon name="check" size={16} />
+										<span>{item}</span>
+									</li>
+								))}
+							</ul>
+						)}
+
+						{(job.code || job.videos) && (
+							<div class="extras">
+								{job.code && (
+									<a class="link-arrow" href={job.code} target="_blank" rel="noopener">
+										<Icon name="github" size={16} /> See the NFC servo lock code
+									</a>
+								)}
+								{job.videos && (
+									<details class="videos-toggle">
+										<summary>
+											<Icon name="play" size={14} /> Show the videos ({job.videos.length})
+										</summary>
+										<div class="videos">
+											{job.videos.map((video) => (
+												<figure>
+													<video
+														src={`${video.src}#t=1`}
+														controls
+														muted
+														playsinline
+														preload="metadata"
+														aria-label={video.label}
+													></video>
+													<figcaption>{video.label}</figcaption>
+												</figure>
+											))}
+										</div>
+									</details>
+								)}
+							</div>
+						)}
+
+						{work[job.id].length > 0 && (
+							<details class="work">
+								<summary class="work-toggle">
+									<Label class="work-label">Selected work</Label>
+										<Icon name="chevron-down" size={18} class="work-chevron" />
+								</summary>
+								<ul class="work-list">
+									{work[job.id].map(({ frontmatter }) => (
+										<li class="work-item">
+											{frontmatter.img ? (
+												<img src={frontmatter.img} alt="" width="28" height="28" loading="lazy" decoding="async" />
+											) : (
+												<span class="work-icon" aria-hidden="true">
+													<Icon name={frontmatter.icon || 'code'} size={15} />
+												</span>
+											)}
+											<div class="work-body">
+												<ItemTitle class="work-title">{frontmatter.title}</ItemTitle>
+												<p>{frontmatter.description}</p>
+												<p class="work-tags">{frontmatter.tags.join(' · ')}</p>
+											</div>
+										</li>
+									))}
+								</ul>
+							</details>
+						)}
+
+					</article>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.timeline {
+		position: relative;
+		display: grid;
+		gap: 2rem;
+		margin: 0;
+		padding: 0 0 0 2.5rem;
+		list-style: none;
+	}
+
+	/* The line running down the timeline. */
+	.timeline::before {
+		content: '';
+		position: absolute;
+		top: 1.25rem;
+		bottom: 1.25rem;
+		left: 0.6rem;
+		width: 2px;
+		background: linear-gradient(180deg, var(--accent), rgba(243, 166, 91, 0.15));
+	}
+
+	.job {
+		position: relative;
+	}
+
+	.pad {
+		position: absolute;
+		top: 1.6rem;
+		left: calc(-2.5rem + 0.6rem - 8px);
+		width: 18px;
+		height: 18px;
+		border: 3px solid var(--accent);
+		border-radius: 50%;
+		background: var(--bg);
+		box-shadow: 0 0 0 5px var(--accent-soft);
+	}
+
+	.job-card {
+		padding: clamp(1.25rem, 3vw, 2rem);
+	}
+
+	.job-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+	}
+
+	.job-title {
+		font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+		font-weight: 700;
+	}
+
+	.at {
+		color: var(--accent);
+	}
+
+	.period {
+		margin-top: 0.35rem;
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+	}
+
+	.summary {
+		margin-top: 1rem;
+		max-width: 75ch;
+		color: var(--text-soft);
+	}
+
+	.highlights {
+		display: grid;
+		gap: 0.6rem;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.highlights li {
+		display: flex;
+		gap: 0.7rem;
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	.highlights li > :global(svg) {
+		margin-top: 0.25rem;
+		color: var(--green);
+	}
+
+	.work {
+		margin-top: 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.work-toggle {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding-top: 1.25rem;
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+	}
+
+	.work-toggle::-webkit-details-marker {
+		display: none;
+	}
+
+	.work-label {
+		margin: 0;
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		transition: color 0.2s;
+	}
+
+	.work-toggle :global(.work-chevron) {
+		margin-left: auto;
+		color: var(--text-faint);
+		transition: transform 0.2s, color 0.2s;
+	}
+
+	.work-toggle:hover .work-label,
+	.work-toggle:hover :global(.work-chevron),
+	.work[open] .work-label {
+		color: var(--accent-strong);
+	}
+
+	.work[open] .work-toggle :global(.work-chevron) {
+		transform: rotate(180deg);
+	}
+
+	.work-toggle:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+		border-radius: 4px;
+	}
+
+	.work-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+		gap: 0 1.5rem;
+		margin: 0.75rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.work-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
+		padding: 0.7rem 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.work-item img,
+	.work-icon {
+		flex: none;
+		width: 28px;
+		height: 28px;
+		margin-top: 0.1rem;
+		border-radius: 7px;
+	}
+
+	.work-item img {
+		padding: 4px;
+		background: #e9efec;
+		object-fit: contain;
+	}
+
+	.work-icon {
+		display: grid;
+		place-items: center;
+		border: 1px solid var(--accent-line);
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+
+	.work-body {
+		min-width: 0;
+	}
+
+	.work-title {
+		margin: 0;
+		color: var(--text);
+		font-size: 0.9rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+
+	.work-item p {
+		margin: 0.15rem 0 0;
+		color: var(--text-muted);
+		font-size: 0.825rem;
+		line-height: 1.5;
+	}
+
+	.work-item .work-tags {
+		margin-top: 0.25rem;
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+	}
+
+	.extras {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1rem 1.75rem;
+		margin-top: 1.5rem;
+		font-size: 0.925rem;
+	}
+
+	.videos-toggle {
+		flex-basis: 100%;
+	}
+
+	.videos-toggle summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.45rem 0.9rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 999px;
+		color: var(--text-muted);
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+		transition: color 0.2s, border-color 0.2s;
+	}
+
+	.videos-toggle summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.videos-toggle summary:hover {
+		border-color: var(--accent-line);
+		color: var(--accent-strong);
+	}
+
+	.videos-toggle[open] summary {
+		color: var(--text);
+	}
+
+	.videos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.videos figure {
+		width: min(220px, calc(50% - 0.5rem));
+		margin: 0;
+	}
+
+	.videos video {
+		width: 100%;
+		aspect-ratio: 368 / 656;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: #000;
+		object-fit: cover;
+	}
+
+	.videos figcaption {
+		margin-top: 0.5rem;
+		color: var(--text-faint);
+		font-size: 0.8rem;
+	}
+
+	@media (max-width: 640px) {
+		.timeline {
+			padding-left: 1.75rem;
+		}
+
+		.timeline::before {
+			left: 0.35rem;
+		}
+
+		.pad {
+			left: calc(-1.75rem + 0.35rem - 7px);
+			width: 16px;
+			height: 16px;
+		}
+	}
+</style>

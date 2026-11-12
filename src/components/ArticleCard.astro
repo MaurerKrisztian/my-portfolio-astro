@@ -1,0 +1,179 @@
+---
+import Icon from './Icon.astro';
+import { formatDate } from '../lib/devto';
+import type { Article } from '../lib/devto';
+
+export interface Props {
+	article: Article;
+	pinned?: boolean;
+	headingLevel?: 'h2' | 'h3';
+}
+
+const { article, pinned = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="article card">
+	<div class="cover">
+		<!-- Sits behind the cover image, so a missing or blocked image still leaves a designed tile. -->
+		<div class="cover-fallback dot-grid" aria-hidden="true">
+			<Icon name="file" size={28} />
+		</div>
+		{article.cover && <img src={article.cover} alt="" width="1000" height="420" loading="lazy" decoding="async" />}
+		{pinned && <span class="pinned">Pinned</span>}
+	</div>
+	<div class="body">
+		{(article.publishedAt || article.readingTime > 0) && (
+			<p class="meta">
+				{article.publishedAt && <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>}
+				{article.readingTime > 0 && <span>{article.publishedAt ? '· ' : ''}{article.readingTime} min read</span>}
+			</p>
+		)}
+		<Heading class="title">
+			<a href={article.url} target="_blank" rel="noopener" class="stretched">{article.title}</a>
+		</Heading>
+		{article.description && <p class="desc">{article.description}</p>}
+		<div class="foot">
+			{article.tags.length > 0 && (
+				<ul class="chips" aria-label="Tags">
+					{article.tags.slice(0, 3).map((tag) => <li class="chip">#{tag}</li>)}
+				</ul>
+			)}
+			{article.reactions > 0 && (
+				<span class="reactions" title="Reactions on DEV">
+					<Icon name="heart" size={15} />
+					{article.reactions}
+				</span>
+			)}
+		</div>
+	</div>
+</article>
+
+<script>
+	// A cover that can't load is removed, so the designed tile behind it shows instead of a broken image.
+	document.querySelectorAll('.article .cover img').forEach((img) => {
+		if (img.complete && img.naturalWidth === 0) img.remove();
+		else img.addEventListener('error', () => img.remove());
+	});
+</script>
+
+<style>
+	.article {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		transition: transform 0.25s var(--ease-out), border-color 0.25s;
+	}
+
+	.article:hover,
+	.article:focus-within {
+		transform: translateY(-3px);
+		border-color: var(--accent-line);
+	}
+
+	.cover {
+		position: relative;
+		aspect-ratio: 1000 / 420;
+		overflow: hidden;
+		border-bottom: 1px solid var(--line);
+		background: var(--bg-raised);
+	}
+
+	.cover img {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s var(--ease-out);
+	}
+
+	.article:hover .cover img {
+		transform: scale(1.03);
+	}
+
+	.cover-fallback {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		color: var(--accent);
+	}
+
+	.pinned {
+		position: absolute;
+		top: 0.75rem;
+		left: 0.75rem;
+		padding: 0.25em 0.6em;
+		border-radius: 999px;
+		background: rgba(11, 13, 17, 0.85);
+		color: var(--accent-strong);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.6rem;
+		padding: 1.25rem 1.35rem 1.35rem;
+	}
+
+	.meta {
+		display: flex;
+		gap: 0.35rem;
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+	}
+
+	.title {
+		font-size: 1.1rem;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+
+	.title a {
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	.stretched::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.desc {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		overflow: hidden;
+		color: var(--text-muted);
+		font-size: 0.925rem;
+	}
+
+	.foot {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: auto;
+		padding-top: 0.5rem;
+	}
+
+	.reactions {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: var(--text-muted);
+		font-size: 0.85rem;
+	}
+
+	.reactions :global(svg) {
+		color: #f07178;
+	}
+</style>

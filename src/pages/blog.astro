@@ -1,84 +1,100 @@
 ---
-import MainHead from '../components/MainHead.astro';
-import Footer from '../components/Footer/index.jsx';
-import Nav from '../components/Nav/index.jsx';
-import PortfolioPreview from '../components/PortfolioPreview/index.jsx';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticles, DEVTO_PROFILE } from '../lib/devto';
 
-const postsResponse: any[] = await fetch("https://dev.to/api/articles?username=maurerkrisztian").then((response) => response.json())
-const firstPost = postsResponse.find((posts)=>{return posts.id == 1178705}) || [];
-const posts = [firstPost].concat(postsResponse)
+const articles = await getArticles();
 ---
 
-<html lang="en">
-	<head>
-		<MainHead
-			title="All Projects | Maurer Krisztián"
-			description="Learn about Maurer Krisztián's most recent projects"
-		/>
-		<style lang="scss">
-            body {
-                background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 16c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm0-2c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6zm33.414-6l5.95-5.95L45.95.636 40 6.586 34.05.636 32.636 2.05 38.586 8l-5.95 5.95 1.414 1.414L40 9.414l5.95 5.95 1.414-1.414L41.414 8zM40 48c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm0-2c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6zM9.414 40l5.95-5.95-1.414-1.414L8 38.586l-5.95-5.95L.636 34.05 6.586 40l-5.95 5.95 1.414 1.414L8 41.414l5.95 5.95 1.414-1.414L9.414 40z' fill='%239C92AC' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
-            }
-
-
-            a {
-                text-decoration: none;
-            }
-
-            .post {
-                padding: 14px;
-                margin: 14px;
-                color: black;
-
-                // background-color: lightgrey;
-                width: 88%;
-                /* From https://css.glass */
-                background: rgba(255, 255, 255, 0.2);
-                border-radius: 16px;
-                box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
-                backdrop-filter: blur(3px);
-                -webkit-backdrop-filter: blur(3px);
-                border: 1px solid rgba(255, 255, 255, 0.3);
-                img {
-                    width: 100%;
-                    border-radius: 25px;
-                }
-            }
-            .post:hover {
-                background: rgba(255, 255, 255, 0.3);
-                border-radius: 16px;
-                box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-                backdrop-filter: blur(5px);
-                -webkit-backdrop-filter: blur(5px);
-                border: 1px solid rgba(255, 255, 255, 0.3);
-            }
-
-            .reactions {
-                width: 90%;
-                text-align: right;
-                margin: 11px;
-            }
-		</style>
-	</head>
-	<body>
-		<Nav />
-		<div class="wrapper">
-			<h1 class="title mt4 mb4">DEV.to Posts</h1>
-			<div class="grid">
-				{posts.map((post) => 
-                <a href={post.canonical_url} target="_blank">
-                                 <div class="post">
-                    <img src={post.cover_image} alt="Maurer Krisztián">
-                <h2>{post.title}</h2>
-                <p>{post.description}</p>
-                <p class="reactions"><span>{post.positive_reactions_count}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="red"><path d="M12 4.435c-1.989-5.399-12-4.597-12 3.568 0 4.068 3.06 9.481 12 14.997 8.94-5.516 12-10.929 12-14.997 0-8.118-10-8.999-12-3.568z"/></svg></span>
-                    </p>
-                </div>
-            </a>   
-                )}
+<BaseLayout
+	title="Blog | Maurer Krisztián"
+	description="The blog of Maurer Krisztián: posts about side projects, TypeScript, AI tooling and web development."
+>
+	<header class="page-head">
+		<div class="container">
+			<span class="eyebrow">Blog</span>
+			<h1>Blog</h1>
+			<p class="section-lead">
+				Posts about what I build and learn: side projects, TypeScript, AI tooling and the occasional deep
+				dive. Published on DEV.
+			</p>
+			<div class="btn-row">
+				<a class="btn btn--ghost btn--sm" href={DEVTO_PROFILE} target="_blank" rel="noopener">
+					<Icon name="devto" size={16} /> Follow on DEV
+				</a>
 			</div>
 		</div>
-		<Footer />
-	</body>
-</html>
+	</header>
+
+	<section class="section">
+		<div class="container">
+			{articles.length > 0 ? (
+				<div class="grid">
+					{articles.map((article, index) => <ArticleCard article={article} pinned={index === 0} headingLevel="h2" />)}
+				</div>
+			) : (
+				<div class="fallback card">
+					<Icon name="file" size={28} />
+					<p>
+						The article list couldn't be loaded when this page was built. You can read everything on
+						<a href={DEVTO_PROFILE} target="_blank" rel="noopener">my DEV profile</a>.
+					</p>
+				</div>
+			)}
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.page-head {
+		padding-block: clamp(48px, 8vw, 96px) 0;
+		background: radial-gradient(800px 400px at 85% 0%, rgba(243, 166, 91, 0.08), transparent 70%);
+	}
+
+	h1 {
+		margin-top: 0.85rem;
+		font-size: var(--fs-hero);
+		font-weight: 800;
+		line-height: 1;
+		letter-spacing: -0.045em;
+	}
+
+	.btn-row {
+		margin-top: 1.75rem;
+	}
+
+	.section {
+		padding-top: clamp(40px, 6vw, 64px);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.fallback {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.5rem 1.75rem;
+		color: var(--text-muted);
+	}
+
+	.fallback :global(svg) {
+		color: var(--accent);
+	}
+
+	@media (max-width: 1024px) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

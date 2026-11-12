@@ -1,0 +1,144 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../data/projects';
+
+export interface Props {
+	project: Project;
+	headingLevel?: 'h3' | 'h2';
+	/** A shorter card: the one-line summary and at most four tags. */
+	compact?: boolean;
+}
+
+const { project, headingLevel = 'h3', compact = false } = Astro.props;
+const summary = compact ? project.short ?? project.summary : project.summary;
+const tags = compact ? project.tags.slice(0, 4) : project.tags;
+const Heading = headingLevel;
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const ext = (href: string) => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+<article class="project card">
+	<div class="top">
+		<span class="tile" aria-hidden="true"><Icon name={project.icon} size={22} /></span>
+		<span class="category">{project.category}</span>
+	</div>
+	<Heading class="title">
+		<a href={project.href} class="stretched" {...ext(project.href)}>{project.title}</a>
+	</Heading>
+	<p class="summary">{summary}</p>
+	<ul class="chips" aria-label="Technologies">
+		{tags.map((tag) => <li class="chip">{tag}</li>)}
+	</ul>
+	<div class="links">
+		{project.links.map((link) => (
+			<a href={link.href} {...ext(link.href)}>
+				{link.icon && <Icon name={link.icon} size={15} />}
+				{link.label}
+			</a>
+		))}
+	</div>
+</article>
+
+<style>
+	.project {
+		display: flex;
+		flex-direction: column;
+		gap: 0.95rem;
+		height: 100%;
+		padding: 1.5rem;
+		transition: transform 0.25s var(--ease-out), border-color 0.25s, box-shadow 0.25s;
+	}
+
+	.project:hover,
+	.project:focus-within {
+		transform: translateY(-3px);
+		border-color: var(--accent-line);
+		box-shadow: 0 24px 50px -28px rgba(243, 166, 91, 0.35);
+	}
+
+	.top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.tile {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 1px solid var(--line-strong);
+		border-radius: 12px;
+		background: var(--bg-raised);
+		color: var(--accent);
+		transition: border-color 0.25s, box-shadow 0.25s;
+	}
+
+	.project:hover .tile {
+		border-color: var(--accent-line);
+		box-shadow: 0 0 20px rgba(243, 166, 91, 0.2);
+	}
+
+	.category {
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-align: right;
+		text-transform: uppercase;
+	}
+
+	.title {
+		font-size: var(--fs-h3);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+
+	.title a {
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	/* The whole card is clickable through the title link. */
+	.stretched::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+
+	.summary {
+		color: var(--text-muted);
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.chips {
+		margin-top: auto;
+	}
+
+	.links {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		color: var(--text-muted);
+		font-size: 0.85rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		color: var(--accent-strong);
+	}
+</style>

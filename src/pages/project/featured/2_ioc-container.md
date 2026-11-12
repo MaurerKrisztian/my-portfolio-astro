@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/project.astro
-title: Dependency injection container (IoC)
+title: type-chef-di, a TypeScript DI container
 client: Self
 publishDate: 2020-03-02 00:00:00
 img: https://user-images.githubusercontent.com/48491140/201497104-1836aea0-27cc-42fa-909c-26219dda6d61.png
@@ -9,9 +9,14 @@ tags:
 - TypeScript
 - TypeScript Decorators
 - Dependency injection
+links:
+- label: Code
+  href: https://github.com/OpenZer0/type-chef-di
+- label: npm
+  href: https://www.npmjs.com/package/type-chef-di
+- label: Documentation
+  href: https://zer0-2.gitbook.io/type-chef-di
 ---
-
-![DALL·E 2022-11-12 23 28 30 - Pizza with code bacground, cyberpunk style (1) (1)](https://user-images.githubusercontent.com/48491140/201497104-1836aea0-27cc-42fa-909c-26219dda6d61.png)
 
 # type-chef-di [![npm version](https://img.shields.io/npm/v/type-chef-di)](https://www.npmjs.com/package/type-chef-di) ![NPM Downloads](https://img.shields.io/npm/dw/type-chef-di)
 

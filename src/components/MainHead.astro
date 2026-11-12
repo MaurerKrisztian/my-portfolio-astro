@@ -1,35 +1,79 @@
 ---
 import '../styles/global.scss';
+import { site } from '../data/site';
+
+export interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+	imageAlt?: string;
+	type?: 'website' | 'article' | 'profile';
+	noindex?: boolean;
+	jsonLd?: Record<string, unknown>;
+}
+
 const {
-	title = 'Maurer Krisztián: Personal Site',
-	description = 'The personal site of Maurer Krisztián',
+	title = `${site.name} | ${site.role}`,
+	description = site.description,
+	image = '/assets/og-image.jpg',
+	imageAlt = `${site.name}, ${site.role}`,
+	type = 'website',
+	noindex = false,
+	jsonLd,
 } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(site.url);
+// GitHub Pages serves every page as a directory, so the canonical URL ends with "/" like the sitemap.
+const { pathname } = Astro.url;
+const canonicalPath = pathname.endsWith('/') || /\.\w+$/.test(pathname) ? pathname : `${pathname}/`;
+const canonical = new URL(canonicalPath, siteUrl).href;
+const imageUrl = new URL(image, siteUrl).href;
 ---
 
 <meta charset="UTF-8" />
-
-<meta name="title" property="og:title" content="Maurer Krisztián: Personal Site" />
-<meta name="description" property="og:description" content="Hi , I'm Maurer Krisztian · A passionate full stack developer from Hungary · Connect with me: · CV: · Blog: · Discord: · Languages and Tools:." />
-<meta property="og:image" content="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/8sm83mcibpxa0giedjfo.jpg" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content={Astro.generator} />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={site.name} />
+<meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#0b0d11" />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7EC4B0NZ4G"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-7EC4B0NZ4G');
-</script>
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-	href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;700;900&display=swap"
 	rel="stylesheet"
+	href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
 />
+
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>}
+
+<script is:inline>
+	document.documentElement.classList.add('js');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-7EC4B0NZ4G"></script>
+<script is:inline>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+	gtag('config', 'G-7EC4B0NZ4G');
+</script>
