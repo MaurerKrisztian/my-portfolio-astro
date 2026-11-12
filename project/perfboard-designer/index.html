@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfboard Designer: case study | Maurer Krisztián</title>
+<meta name="description" content="Perfboard Designer, a side project by Maurer Krisztián: a free, open-source browser editor for perfboard and stripboard circuits, with a 3D preview, connectivity checks and an MCP server for AI assistants.">
+<meta name="author" content="Maurer Krisztián">
+<meta name="generator" content="Astro v1.0.3">
+<meta name="theme-color" content="#0b0d11">
+<link rel="canonical" href="https://maurerkrisztian.com/project/perfboard-designer/">
+
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Maurer Krisztián">
+<meta property="og:title" content="Perfboard Designer: case study | Maurer Krisztián">
+<meta property="og:description" content="Perfboard Designer, a side project by Maurer Krisztián: a free, open-source browser editor for perfboard and stripboard circuits, with a 3D preview, connectivity checks and an MCP server for AI assistants.">
+<meta property="og:url" content="https://maurerkrisztian.com/project/perfboard-designer/">
+<meta property="og:image" content="https://maurerkrisztian.com/assets/project/perfboard-designer/og-image.jpg">
+<meta property="og:image:alt" content="A stereo audio amplifier on a perfboard in Perfboard Designer's 3D view">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perfboard Designer: case study | Maurer Krisztián">
+<meta name="twitter:description" content="Perfboard Designer, a side project by Maurer Krisztián: a free, open-source browser editor for perfboard and stripboard circuits, with a 3D preview, connectivity checks and an MCP server for AI assistants.">
+<meta name="twitter:image" content="https://maurerkrisztian.com/assets/project/perfboard-designer/og-image.jpg">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="sitemap" href="/sitemap-index.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+
+
+<script>
+	document.documentElement.classList.add('js');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7EC4B0NZ4G"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+	gtag('config', 'G-7EC4B0NZ4G');
+</script>
+
+		
+	<link rel="stylesheet" href="/assets/project-perfboard-designer-sitemap-0.xml-sitemap-index.68bfd49b.css" />
+<link rel="stylesheet" href="/assets/index-sitemap-0.xml-sitemap-index.d2de78bb.css" />
+<link rel="stylesheet" href="/assets/5e866361.1e02acea.css" /><script type="module" src="/hoisted.738bdba9.js"></script></head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class="site-header astro-USU3JJGW" data-nav>
+	<div class="container bar astro-USU3JJGW">
+		<a href="/" class="brand astro-USU3JJGW" aria-label="Maurer Krisztián, home">
+			<span class="brand-mark astro-USU3JJGW" aria-hidden="true">MK</span>
+			<span class="brand-name astro-USU3JJGW">Maurer Krisztián</span>
+		</a>
+
+		<nav class="nav astro-USU3JJGW" id="site-nav" aria-label="Main">
+			<ul class="astro-USU3JJGW">
+				<li class="astro-USU3JJGW">
+						<a href="/#projects" class="astro-USU3JJGW">
+							Projects
+						</a>
+					</li><li class="astro-USU3JJGW">
+						<a href="/#experience" class="astro-USU3JJGW">
+							Experience
+						</a>
+					</li><li class="astro-USU3JJGW">
+						<a href="/blog" class="astro-USU3JJGW">
+							Blog
+						</a>
+					</li><li class="astro-USU3JJGW">
+						<a href="/contact" class="astro-USU3JJGW">
+							Contact
+						</a>
+					</li>
+			</ul>
+			<a class="btn btn--ghost btn--sm nav-cv astro-USU3JJGW" href="/assets/cv.pdf" target="_blank" rel="noopener">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" class="astro-USU3JJGW" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+				Resume
+			</a>
+		</nav>
+
+		<button class="nav-toggle astro-USU3JJGW" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+			<span class="sr-only astro-USU3JJGW">Menu</span>
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" class="icon-open astro-USU3JJGW" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" class="icon-close astro-USU3JJGW" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+		</button>
+	</div>
+</header>
+
+
+
+
+		<main id="main">
+			<article class="astro-KIXNHPS4">
+		<header class="cs-hero astro-KIXNHPS4">
+			<div class="cs-holes dot-grid astro-KIXNHPS4" aria-hidden="true"></div>
+			<div class="container astro-KIXNHPS4">
+				<nav class="crumbs astro-KIXNHPS4" aria-label="Breadcrumb">
+					<a href="/#projects" class="astro-KIXNHPS4">Projects</a>
+					<span aria-hidden="true" class="astro-KIXNHPS4">/</span>
+					<span aria-current="page" class="astro-KIXNHPS4">Perfboard Designer</span>
+				</nav>
+				<div class="cs-title astro-KIXNHPS4">
+					<img src="/assets/project/perfboard-designer/logo.png" width="64" height="64" alt="" class="astro-KIXNHPS4">
+					<h1 class="astro-KIXNHPS4">Perfboard Designer</h1>
+				</div>
+				<p class="cs-lead astro-KIXNHPS4">
+					A side project from my electronics hobby: a free, open-source layout editor for perfboard and
+					stripboard circuits. Place real parts on a virtual hole grid, check what's connected, and see the
+					finished board in 3D before you solder.
+				</p>
+				<div class="btn-row astro-KIXNHPS4">
+					<a class="btn btn--primary astro-KIXNHPS4" href="https://perfboarddesigner.com/app/" target="_blank" rel="noopener">
+						Open the designer <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+					</a>
+					<a class="btn btn--ghost astro-KIXNHPS4" href="https://github.com/MaurerKrisztian/perfboard-designer" target="_blank" rel="noopener">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg> Source on GitHub
+					</a>
+					<a class="btn btn--ghost astro-KIXNHPS4" href="https://perfboarddesigner.com/mcp-server/" target="_blank" rel="noopener">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> MCP server
+					</a>
+				</div>
+				<dl class="meta astro-KIXNHPS4">
+					<div class="astro-KIXNHPS4">
+						<dt class="astro-KIXNHPS4">Type</dt>
+						<dd class="astro-KIXNHPS4">Side project · hobby</dd>
+					</div>
+					<div class="astro-KIXNHPS4">
+						<dt class="astro-KIXNHPS4">Role</dt>
+						<dd class="astro-KIXNHPS4">Creator & maintainer</dd>
+					</div>
+					<div class="astro-KIXNHPS4">
+						<dt class="astro-KIXNHPS4">Timeline</dt>
+						<dd class="astro-KIXNHPS4">2023 – present</dd>
+					</div>
+					<div class="astro-KIXNHPS4">
+						<dt class="astro-KIXNHPS4">License</dt>
+						<dd class="astro-KIXNHPS4">Open source (ISC)</dd>
+					</div>
+				</dl>
+
+				<figure class="frame cs-shot astro-KIXNHPS4">
+					<div class="frame-bar astro-KIXNHPS4" aria-hidden="true">
+						<span class="lights astro-KIXNHPS4"><i class="astro-KIXNHPS4"></i><i class="astro-KIXNHPS4"></i><i class="astro-KIXNHPS4"></i></span>
+						<span class="url astro-KIXNHPS4">perfboarddesigner.com/app</span>
+					</div>
+					<img src="/assets/project/perfboard-designer/editor-perfboard.webp" width="1920" height="1200" alt="The Perfboard Designer editor with a stereo amplifier laid out on a perfboard: parts library on the left, the board in the middle and the live nets panel on the right" fetchpriority="high" class="astro-KIXNHPS4">
+				</figure>
+			</div>
+		</header>
+
+		<!-- Overview -->
+		<section class="section astro-KIXNHPS4" aria-labelledby="overview-title">
+			<div class="container overview astro-KIXNHPS4">
+				<div class="reveal astro-KIXNHPS4">
+					<span class="eyebrow astro-KIXNHPS4">Overview</span>
+					<h2 id="overview-title" class="section-title astro-KIXNHPS4">Catch the mistake on screen, not at the soldering iron.</h2>
+				</div>
+				<div class="overview-text reveal astro-KIXNHPS4">
+					<p class="astro-KIXNHPS4">
+						Perfboard is how a lot of hobby circuits get built: a board full of holes, parts pushed through,
+						and wires soldered underneath. The layout is usually planned on paper or in your head, and
+						mistakes show up at the bench, where fixing one means desoldering.
+					</p>
+					<p class="astro-KIXNHPS4">
+						Perfboard Designer moves that planning into the browser. You pick real parts from a library of
+						170+ components, from resistors and 555 timers to ESP32 dev boards and amplifier chips, place
+						them on a grid that matches your board, and draw jumper wires exactly where you'll solder them.
+						The editor works out what is connected as you go, flags what looks wrong, and renders the
+						finished board in 3D.
+					</p>
+					<p class="astro-KIXNHPS4">
+						It needs no install and no account, and designs stay on your device. It's a hobby project that
+						many people use: I created it and maintain it in my spare time as open source, and other
+						developers <a href="https://perfboarddesigner.com/contributors/" target="_blank" rel="noopener" class="astro-KIXNHPS4">contribute to it</a>.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- In action -->
+		<section class="section astro-KIXNHPS4" aria-labelledby="action-title">
+			<div class="container astro-KIXNHPS4">
+				<div class="section-head reveal astro-KIXNHPS4">
+					<div class="astro-KIXNHPS4">
+						<span class="eyebrow astro-KIXNHPS4">In action</span>
+						<h2 id="action-title" class="section-title astro-KIXNHPS4">A quick tour</h2>
+						<p class="section-lead astro-KIXNHPS4">Short clips recorded from the real editor.</p>
+					</div>
+					<a class="link-arrow astro-KIXNHPS4" href="https://perfboarddesigner.com/guide/" target="_blank" rel="noopener">
+						Read the user guide <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+					</a>
+				</div>
+				<div class="clips astro-KIXNHPS4">
+					<figure class="clip card reveal astro-KIXNHPS4">
+							<div class="clip-media astro-KIXNHPS4">
+								<video src="/assets/project/perfboard-designer/tour/wires.mp4" poster="/assets/project/perfboard-designer/tour/wires.webp" width="832" height="520" muted loop playsinline preload="none" aria-label="Wires the way you solder them" data-autoplay class="astro-KIXNHPS4"></video>
+							</div>
+							<figcaption class="astro-KIXNHPS4">
+								<h3 class="astro-KIXNHPS4">Wires the way you solder them</h3>
+								<p class="astro-KIXNHPS4">Press W, click one pin, then the other. Empty holes on the way bend the wire.</p>
+							</figcaption>
+						</figure><figure class="clip card reveal astro-KIXNHPS4">
+							<div class="clip-media astro-KIXNHPS4">
+								<video src="/assets/project/perfboard-designer/tour/view3d.mp4" poster="/assets/project/perfboard-designer/tour/view3d.webp" width="960" height="600" muted loop playsinline preload="none" aria-label="One click to 3D" data-autoplay class="astro-KIXNHPS4"></video>
+							</div>
+							<figcaption class="astro-KIXNHPS4">
+								<h3 class="astro-KIXNHPS4">One click to 3D</h3>
+								<p class="astro-KIXNHPS4">Orbit the finished board, jump to angled, top or bottom views, export a .glb.</p>
+							</figcaption>
+						</figure><figure class="clip card reveal astro-KIXNHPS4">
+							<div class="clip-media astro-KIXNHPS4">
+								<video src="/assets/project/perfboard-designer/tour/nets.mp4" poster="/assets/project/perfboard-designer/tour/nets.webp" width="832" height="520" muted loop playsinline preload="none" aria-label="Live nets" data-autoplay class="astro-KIXNHPS4"></video>
+							</div>
+							<figcaption class="astro-KIXNHPS4">
+								<h3 class="astro-KIXNHPS4">Live nets</h3>
+								<p class="astro-KIXNHPS4">See which pins every wire joins and light a net up on the board.</p>
+							</figcaption>
+						</figure><figure class="clip card reveal astro-KIXNHPS4">
+							<div class="clip-media astro-KIXNHPS4">
+								<video src="/assets/project/perfboard-designer/tour/strips-cuts.mp4" poster="/assets/project/perfboard-designer/tour/strips-cuts.webp" width="960" height="562" muted loop playsinline preload="none" aria-label="Stripboard cuts" data-autoplay class="astro-KIXNHPS4"></video>
+							</div>
+							<figcaption class="astro-KIXNHPS4">
+								<h3 class="astro-KIXNHPS4">Stripboard cuts</h3>
+								<p class="astro-KIXNHPS4">Cut a strip at any hole, for example under a DIP chip, and click again to mend it.</p>
+							</figcaption>
+						</figure><figure class="clip card reveal astro-KIXNHPS4">
+							<div class="clip-media astro-KIXNHPS4">
+								<video src="/assets/project/perfboard-designer/tour/polarity.mp4" poster="/assets/project/perfboard-designer/tour/polarity.webp" width="960" height="600" muted loop playsinline preload="none" aria-label="Catches backwards parts" data-autoplay class="astro-KIXNHPS4"></video>
+							</div>
+							<figcaption class="astro-KIXNHPS4">
+								<h3 class="astro-KIXNHPS4">Catches backwards parts</h3>
+								<p class="astro-KIXNHPS4">LEDs and electrolytic capacitors in the wrong way round are flagged on the supply rails.</p>
+							</figcaption>
+						</figure><figure class="clip card reveal astro-KIXNHPS4">
+							<div class="clip-media astro-KIXNHPS4">
+								<video src="/assets/project/perfboard-designer/tour/save-share.mp4" poster="/assets/project/perfboard-designer/tour/save-share.webp" width="960" height="600" muted loop playsinline preload="none" aria-label="Share a board as a link" data-autoplay class="astro-KIXNHPS4"></video>
+							</div>
+							<figcaption class="astro-KIXNHPS4">
+								<h3 class="astro-KIXNHPS4">Share a board as a link</h3>
+								<p class="astro-KIXNHPS4">The whole project travels inside the link. No account, no upload.</p>
+							</figcaption>
+						</figure>
+				</div>
+			</div>
+		</section>
+
+		<!-- 2D to 3D -->
+		<section class="section astro-KIXNHPS4" aria-labelledby="views-title">
+			<div class="container astro-KIXNHPS4">
+				<div class="section-head reveal astro-KIXNHPS4">
+					<div class="astro-KIXNHPS4">
+						<span class="eyebrow astro-KIXNHPS4">2D → 3D</span>
+						<h2 id="views-title" class="section-title astro-KIXNHPS4">The layout you draw, the board you'll build</h2>
+						<p class="section-lead astro-KIXNHPS4">
+							Every layout opens in a 3D model of the finished board: resistors with their colour bands,
+							chips with labeled pins and every jumper wire. Flip it over to check the copper side.
+						</p>
+					</div>
+				</div>
+				<div class="pairs astro-KIXNHPS4">
+					<div class="pair reveal astro-KIXNHPS4">
+							<figure class="astro-KIXNHPS4">
+								<img src="/assets/project/perfboard-designer/hero-board.webp" width="1440" height="960" alt="The 2D layout of a board with an Arduino Nano, an NE555, a 74HC14, a 74HC595, LEDs and a potentiometer on a perfboard" loading="lazy" decoding="async" class="astro-KIXNHPS4">
+								<figcaption class="astro-KIXNHPS4">2D layout</figcaption>
+							</figure>
+							<span class="arrow astro-KIXNHPS4" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+							<figure class="astro-KIXNHPS4">
+								<img src="/assets/project/perfboard-designer/hero-3d.webp" width="1440" height="792" alt="The same board rendered in 3D" loading="lazy" decoding="async" class="astro-KIXNHPS4">
+								<figcaption class="astro-KIXNHPS4">3D view</figcaption>
+							</figure>
+						</div><div class="pair reveal astro-KIXNHPS4">
+							<figure class="astro-KIXNHPS4">
+								<img src="/assets/project/perfboard-designer/editor-stripboard.webp" width="1920" height="1200" alt="An NE555 LED blinker on a stripboard in the editor, with strip cuts under the chip" loading="lazy" decoding="async" class="astro-KIXNHPS4">
+								<figcaption class="astro-KIXNHPS4">Stripboard in the editor</figcaption>
+							</figure>
+							<span class="arrow astro-KIXNHPS4" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+							<figure class="astro-KIXNHPS4">
+								<img src="/assets/project/perfboard-designer/stripboard-copper-side.webp" width="1000" height="621" alt="The copper side of the same stripboard in 3D, with the cuts and solder joints" loading="lazy" decoding="async" class="astro-KIXNHPS4">
+								<figcaption class="astro-KIXNHPS4">Copper side in 3D</figcaption>
+							</figure>
+						</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Live editor -->
+		<section class="section astro-KIXNHPS4" id="try-it" aria-labelledby="try-title">
+			<div class="container astro-KIXNHPS4">
+				<div class="section-head reveal astro-KIXNHPS4">
+					<div class="astro-KIXNHPS4">
+						<span class="eyebrow astro-KIXNHPS4">Try it</span>
+						<h2 id="try-title" class="section-title astro-KIXNHPS4">Use the real editor, right here</h2>
+						<p class="section-lead astro-KIXNHPS4">
+							This loads the live app with a 555 LED blinker on stripboard. Drag parts, draw wires, then hit
+							3D view. It works best with a mouse.
+						</p>
+					</div>
+				</div>
+				<div class="embed frame reveal astro-KIXNHPS4" data-embed data-src="https://perfboarddesigner.com/app/#name=555%20LED%20blinker%20(stripboard)&#38;z=jVRdj9owEPwr1fSxexLOByF-qwDdcaquFXD3gvLgOqZYDXHkmDtdEf-9cgKXIKUqL9HG2pnZ2V37iFdla21K8JDw0wibgx_h3isFjtpZXbWHBGmKGjwYEax5q8FZQG1CDY6dsfqPKZ0ofObB1eCbTUpRRpuU4uY7br5JRpsJpVl2IlQi93kZ4U1b5cMjttbswTcsoFFGcKaNo6zRNxYcn9U2iqIIHpW7HXh0og9c2MFCr3UbijUCrRgx1oexbZCGyTBs7J21sDFN-qitkJLF_xALfSvOauH_cBmhKoRU-UK2DbJqC45nBkIp9n5KT_M4jj-t9V7ZC_KHLsEjwk7pXzt3-bPGCdfMekSodDlTtbS6ao-OYOC4f5qBEIBjvVzcgxCC4_vzGoQIHMv5au7jGBzT9fIbCGOf-7Ccrx5ASMAxW6ymPp6A42U6xYkgHPhmQlHW2Vk5UebC5lOzr0ypStd3t_TucrXVpfbFLXJwWFXr2hlv8dLIcW9H2lm8iuLgW8J-w3f8zBbcxBZ302RxM5YLW5Rc0YW30MXdkGNKr8hGPbLpgFNVKOmsKd6dlndSVELqK-q0XdGGO70qlI0Ofe4B31JZsR-mZUlzYdoGJK1GR1z2iGcDRRcq76iSXoVJ4_6y4Vbl6Jbga_4qSqmGl-BxQGWnRK7sXaXLGue1GjVLcLXa5_fp8mSxzseX9KXn4zG4UaFxc6OEv0HeoTzUzuzbW5ud_gI">
+					<div class="frame-bar astro-KIXNHPS4" aria-hidden="true">
+						<span class="lights astro-KIXNHPS4"><i class="astro-KIXNHPS4"></i><i class="astro-KIXNHPS4"></i><i class="astro-KIXNHPS4"></i></span>
+						<span class="url astro-KIXNHPS4">perfboarddesigner.com/app</span>
+					</div>
+					<div class="embed-stage astro-KIXNHPS4">
+						<img src="/assets/project/perfboard-designer/editor-stripboard.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async" class="astro-KIXNHPS4">
+						<div class="embed-overlay astro-KIXNHPS4">
+							<div class="launch astro-KIXNHPS4">
+								<button type="button" class="btn btn--primary astro-KIXNHPS4" data-embed-load>
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg> Launch the live editor
+								</button>
+								<p class="astro-KIXNHPS4">Loads perfboarddesigner.com in this page.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<p class="embed-note astro-KIXNHPS4">
+					Prefer a full window?
+					<a href="https://perfboarddesigner.com/app/#name=555%20LED%20blinker%20(stripboard)&#38;z=jVRdj9owEPwr1fSxexLOByF-qwDdcaquFXD3gvLgOqZYDXHkmDtdEf-9cgKXIKUqL9HG2pnZ2V37iFdla21K8JDw0wibgx_h3isFjtpZXbWHBGmKGjwYEax5q8FZQG1CDY6dsfqPKZ0ofObB1eCbTUpRRpuU4uY7br5JRpsJpVl2IlQi93kZ4U1b5cMjttbswTcsoFFGcKaNo6zRNxYcn9U2iqIIHpW7HXh0og9c2MFCr3UbijUCrRgx1oexbZCGyTBs7J21sDFN-qitkJLF_xALfSvOauH_cBmhKoRU-UK2DbJqC45nBkIp9n5KT_M4jj-t9V7ZC_KHLsEjwk7pXzt3-bPGCdfMekSodDlTtbS6ao-OYOC4f5qBEIBjvVzcgxCC4_vzGoQIHMv5au7jGBzT9fIbCGOf-7Ccrx5ASMAxW6ymPp6A42U6xYkgHPhmQlHW2Vk5UebC5lOzr0ypStd3t_TucrXVpfbFLXJwWFXr2hlv8dLIcW9H2lm8iuLgW8J-w3f8zBbcxBZ302RxM5YLW5Rc0YW30MXdkGNKr8hGPbLpgFNVKOmsKd6dlndSVELqK-q0XdGGO70qlI0Ofe4B31JZsR-mZUlzYdoGJK1GR1z2iGcDRRcq76iSXoVJ4_6y4Vbl6Jbga_4qSqmGl-BxQGWnRK7sXaXLGue1GjVLcLXa5_fp8mSxzseX9KXn4zG4UaFxc6OEv0HeoTzUzuzbW5ud_gI" target="_blank" rel="noopener" class="astro-KIXNHPS4">Open this board in a new tab</a>
+					or <a href="https://perfboarddesigner.com/app/" target="_blank" rel="noopener" class="astro-KIXNHPS4">start an empty one</a>.
+				</p>
+			</div>
+		</section>
+
+		<!-- Internals -->
+		<section class="section astro-KIXNHPS4" aria-labelledby="internals-title">
+			<div class="container astro-KIXNHPS4">
+				<div class="section-head reveal astro-KIXNHPS4">
+					<div class="astro-KIXNHPS4">
+						<span class="eyebrow astro-KIXNHPS4">Under the hood</span>
+						<h2 id="internals-title" class="section-title astro-KIXNHPS4">How it's built</h2>
+						<p class="section-lead astro-KIXNHPS4">
+							TypeScript throughout: a React UI over an editor core that draws the board on an HTML5 canvas,
+							with no state library, bundled by Vite and served from GitHub Pages.
+						</p>
+					</div>
+				</div>
+				<ul class="internals reveal astro-KIXNHPS4">
+					<li class="card astro-KIXNHPS4">
+							<span class="internal-icon astro-KIXNHPS4" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+							<h3 class="astro-KIXNHPS4">One renderer, every output</h3>
+							<p class="astro-KIXNHPS4">The editor canvas, PNG and SVG exports, project thumbnails, part icons and the MCP server’s pictures all come from one pure renderer. It has no DOM and no editor state, and draws through a small Painter interface with Canvas and SVG back ends.</p>
+						</li><li class="card astro-KIXNHPS4">
+							<span class="internal-icon astro-KIXNHPS4" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+							<h3 class="astro-KIXNHPS4">The project file is the contract</h3>
+							<p class="astro-KIXNHPS4">Boards are saved as readable, versioned JSON in grid coordinates, and old files still open. Nets, supply rails and polarity checks are computed from the file alone, so the editor and outside tools always agree.</p>
+						</li><li class="card astro-KIXNHPS4">
+							<span class="internal-icon astro-KIXNHPS4" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+							<h3 class="astro-KIXNHPS4">3D only when you ask for it</h3>
+							<p class="astro-KIXNHPS4">The three.js viewer only reads the project file and is lazy-loaded, so the editor bundle stays small. It models solder joints and stripped wire ends, and exports the board as a .glb for Blender or CAD.</p>
+						</li><li class="card astro-KIXNHPS4">
+							<span class="internal-icon astro-KIXNHPS4" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+							<h3 class="astro-KIXNHPS4">Links that carry the board</h3>
+							<p class="astro-KIXNHPS4">Share links put the whole project in the URL fragment, compressed with raw DEFLATE and base64url-encoded, so it never reaches a server. Optional short links are stored by a Cloudflare Worker.</p>
+						</li><li class="card astro-KIXNHPS4">
+							<span class="internal-icon astro-KIXNHPS4" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span>
+							<h3 class="astro-KIXNHPS4">An MCP server for AI agents</h3>
+							<p class="astro-KIXNHPS4">Published on npm as perfboard-designer-mcp and hosted on Cloudflare Workers with Durable Objects. Agents look up parts and pins, place and route, validate against the netlist they meant, and show the board right in the chat.</p>
+						</li><li class="card astro-KIXNHPS4">
+							<span class="internal-icon astro-KIXNHPS4" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
+							<h3 class="astro-KIXNHPS4">Desktop-grade editing</h3>
+							<p class="astro-KIXNHPS4">Undo and redo, multi-select, copy and paste, a context menu, keyboard shortcuts, notes on any hole, custom parts, and projects saved automatically in the browser.</p>
+						</li>
+				</ul>
+				<div class="stack reveal astro-KIXNHPS4">
+					<span class="stack-label astro-KIXNHPS4">Stack</span>
+					<ul class="chips astro-KIXNHPS4">
+						<li class="chip astro-KIXNHPS4">TypeScript</li><li class="chip astro-KIXNHPS4">React</li><li class="chip astro-KIXNHPS4">HTML5 Canvas</li><li class="chip astro-KIXNHPS4">three.js</li><li class="chip astro-KIXNHPS4">Vite</li><li class="chip astro-KIXNHPS4">Tailwind CSS</li><li class="chip astro-KIXNHPS4">Model Context Protocol</li><li class="chip astro-KIXNHPS4">Cloudflare Workers</li><li class="chip astro-KIXNHPS4">GitHub Pages</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- Example boards -->
+		<section class="section astro-KIXNHPS4" aria-labelledby="examples-title">
+			<div class="container astro-KIXNHPS4">
+				<div class="section-head reveal astro-KIXNHPS4">
+					<div class="astro-KIXNHPS4">
+						<span class="eyebrow astro-KIXNHPS4">Open a board</span>
+						<h2 id="examples-title" class="section-title astro-KIXNHPS4">Example boards</h2>
+						<p class="section-lead astro-KIXNHPS4">
+							Each link opens a copy of the board in the editor. The project travels in the link itself,
+							generated from the project file when this site was built.
+						</p>
+					</div>
+				</div>
+				<div class="examples astro-KIXNHPS4">
+					<a class="example card reveal astro-KIXNHPS4" href="https://perfboarddesigner.com/app/#name=Stereo%20TDA2030A%20amplifier&#38;z=pZrbjtvIEYZfhWBuEoBl9KH6pFwZ9m5ib7JZ2Hu4MOai-uRhrJEGFMeGsfAD5QHyAnmAPFNAShq2ZmSR41yNqS61vq5D_91F_15_TN2u3W7qlWpqv6Uu1qvf6_7zbapX9W3q8v6zpg7b9a5eadHU3fbTrl4J86Wpbynu6tW732vq69U7yRp21dSbbT98-e3P37357h_Vzy-fCybZ8-r533_626vvX333ZlXt2s37daq4qPptJbD6tdrd3d6uPzcV-e1dX3GsfquoCte02aR11W76bYXV9vpmV1E_fqGp3lO7OZgL8az6a6J-124-VInCdRWu29vKf67aflf15Jvq03Ubrqt2V_VtisOvDiO37aaS1R_fd9u7TayuU5f-1FS7bbXdpOr6OF-gTbVL3cdU-W1__az6ZZcqqapfq0C3FNp-2-2eVa82t3f9blW9efF8_K0-VeuU-6bqUqy69v11_6x6e5voQ-p2q-o1P4y-FvvBP1f9dWq7qk_dTbuh9a7aJOpSN3xc3bQxrlO1zfulUZeqPfGz-ktz8LyQJ57_6Yfqb9Og0g8H3xSDruFuGuUCxni8fFGY2IbryeQvP76sv1w19ae2S_vg5257U6_eucZcNXW_Hf9pr5r6Q7uJ9arebdcxdeN8B0s7Di-x5KzRR1POGjdjy8XR2DZcXjX1x5bq1bvhSVxd_K4ofkc0nM0YjwZ7a7V_CNv1tqtX9R-yzZTDib0q7AXOzc4nP3LecJwxHg3urXWJwrNw0pzYy2Jy2XB1aXLZcD7Fafz310H0GJz9xHpuiW4fnb21m1ujLK1x_3AJpLDWc3Pr0n961n8CJ_8JbC667zB-tBWXk0SI5j55BduDHLJXiAavmuFTvLqMh2LCQ3G5tJBPVThrK6fyQHm5DFEWZYj8pA6Hx8uFiKr4JTWTR1gWFtrZQjyajPbKzM1exBpxJpGOBvfWM4mEuphczxWiLioRxUwpoptKEd3MIpUoymV4uLzKsrjQzJQilmWOc2V-NLi3nvGgMpMHlblciofxo-1MKSo1laKSJ6Wo1FiKSs6W4mFz3U9i53daXRrri4tRjTjhcwWfHMZKspQRER-mqitqbJzsWKDYCHbVjB-zk3myM5LrB_NMHHhY73GeBRxDIERZjTMBl6XsDg-Xd19Xiu5c8oky-YRbUr78Uf1eWisr7BXfP3w9wrK0lvOqJApPSnESUTFGohn_Dqk7DOPlLZg9mI0XcWXD48layUtmH9JMvuSnUsaX_DqW8qFP5GPm25Ltcffsh4Ustp7NQF54RrhGFNI2jMmrmRwT99uhHgX36BXXcHvVvOPHP_bExdJbkfVDkAnclXNJPlb3O4n3f-3ZgF019e2aQoqvwnCMv39829MmUhdfbG9ut5u06feH_Haz62kT0qthcS4mREEBrI8aUMoMJJBDDD4gRu8VD3VTdynXq_oNr5s6ptxu2r7dbsYJurRrd_22q5vjkkqJO9TTR1rfjZcSxj7891_j-k8oGPFAPiQgGT2gSxpIJAWZeW6RBaZknijEEgpVUKhD7s1QKMdtCNyC4y4D2mzA-mTBOZN01F6qxCcKuYTClfejEWgOAkk5K7UCQmcBkVsgph1onoMJ3qjo5QSBSyA4myj4_nw4S8GscigCMJ08YNQZbI4KEgblXdLMsSIgaiGFKy6A48nyiIHPzPmICJlJWgLDOQMU5MC5xMFR1lpaIqELZ-hFGKWaHK8v9-44B-GcTMp7BRadBCRNQNkR8ETC6pBUspMvXpxJzrROoe-26899G-C-2TAh2eLMYE-BhPjPv79_jCQiCmO0AUdBAaYogJQTkIPzUjGlc4gTknw6UnmMkaeJ-xUkTRilVBwM0xIQMQDpqIBzoQUyjlnShIRPR3pwYRuDODExdpbKOG2FCQGs9AYw8AhOJAbc2kSaRY3OTVRn8jikjm7OA_HypMHdoz1mc4YnOu-MFxbIqwgYMYMNLEMgm4MTXAnSE49-Gg8vtjwuH20353iQUHMuJEgdE6B2ARwJAh-VjRSEp1Dktnl61E4v8fig3L4SNZ4saWsTuKQsoKYMPrEIQxVKqXlEPlG9PCNKsd3GdALhCse4EuFHZIw_RiAbEkqnAa3OgCZmsEQBKDEWKEUljJ8QxDyCKSqKm9P0_SpEVkZ6JiCiVoAGM1BADdZ7HxMmqYvsfcMXqbN0RZYMD0v0WTMVORuSVTEHGEMEKwwDS0nxwLI0zhQgiwRa2hLELpNoqb23njTIYBiglgZssBp8DME4RZZ7XYAs0uhDy-TkSj7HQdkLY5OEgDwCMjRARnHQQjB0XjInRcGxSKZRFhxqkUwTI62d8eCclYDcJCAfAqBzmnFhPBOpwFALMVx5F1yi00EJ7VVKYFh2gMoacJxbUNakwBLXDEuORUKtykvisblxUaizUw69MIDJOkDjCWg41WorFLNESoaJ4gX_BqU-3mJOO2KXhVGhwKiIQHNnAJnKYEWwEITkwljn0JqC6lvEWpdqrRfJtU_aaeYDKIoKkLwEH3IGmbllKirBUnGC4N-g1w-6Osv0OhIKlr0EIYaNxjIFDnkAlbQ1NiaJFAqspwn2sSl2n1ELBJu4jiIHPuy-CgY48MoEEEpJEQKLWZdAT1PsoX_Dy97DAsVOQsfMFYfkUQyllsFaEpB0ZMo7ZaIqA_cNkn3a7DPLJDtbhWLYmIcQAWrPwKnkQDJllc3ZUhKFZM9r9knvUy_SbI4iEmMBeAgM0CgGPpIEE41LiVgmyQqGedFWrOzmsWWijRiEzJEBMRsArVVghRRggs3JO_I-F7uQ_YaDsHvQPVtUWUqZhFpHcE5GQGcQyLHh8kDEYwzGkZq2aLNIKcrW2bEvdg_yTJyVChus0kEJUCoNCm45uBwikLZoFIkkfXG2O7MbrseN6Wx_7dCNOzZI3ncpbYr2yPP4ccC42A8ZjpeOKQ6KkxgO6A4sIUEMSmfNfWR2usb8ciaN-0jDW_LBaHznun-X2m176seX8-z42p0f38Tzx4kcpUvCJiAl9HD4HBJZI7gQJBodMQdR1PhjiNyub05SZ0TZd6ouohTpfTaLMHMtc0ogYozDfcqARfSgY1I8iqCdmshenyHbhS59guPrcRBHtsNrtQmO2yWeYmRV9M5AdsP9zgQHznMCHn3kmKLLemrZ_CLmw3V47_a0eCWVAgYugAWrAGMK4EkncNp4q1CqUJY8XxywQz_w_4qYcdErN3QJiCEgFwl89BqSYipqZazP00XmtVgescPbl6dGTCmpMXOCpJUC5MyBtZxAkAsZWeLe2mkf-vWMr263fdr07fYm9amDeEfre38d2sQTk7voseec_XAmx6O3aCVB9nFoOkUCLyUHxp1WKmiDBiePnbtiBIJ_UvgA4_8fuc9wsQTuzF3YU6TMIJH1gEoy8CEYYOO93UnkbtL713iBphs3zn2Ws29ikXxoeGkEpjAAcjt0C4yCGIXNLETHReGZM4ezOBRG16X1SHSfSeohzRIYJKScA4Ib2kwYbQCrFQNrcxJSMBR2ugp-f67m7nYJrvfN_aNfDi_UFlacfH6m3ljIytsINiEC-sTB-yTAey-DlTxYPh333_52botctzHB7lPbh-sCbIGLBu272_Xbm8OLgC__Aw" target="_blank" rel="noopener">
+							<img src="/assets/project/perfboard-designer/hero-amp-3d.webp" alt="" width="1000" height="620" loading="lazy" decoding="async" class="astro-KIXNHPS4">
+							<div class="astro-KIXNHPS4">
+								<h3 class="astro-KIXNHPS4">Stereo TDA2030A amplifier</h3>
+								<p class="astro-KIXNHPS4">Two TDA2030A power amps, RCA inputs, a dual volume pot and a fused DC input on a 62 × 27 perfboard.</p>
+								<span class="link-arrow astro-KIXNHPS4">
+									Open in the editor <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+								</span>
+							</div>
+						</a><a class="example card reveal astro-KIXNHPS4" href="https://perfboarddesigner.com/app/#name=555%20LED%20blinker%20(stripboard)&#38;z=jVRdj9owEPwr1fSxexLOByF-qwDdcaquFXD3gvLgOqZYDXHkmDtdEf-9cgKXIKUqL9HG2pnZ2V37iFdla21K8JDw0wibgx_h3isFjtpZXbWHBGmKGjwYEax5q8FZQG1CDY6dsfqPKZ0ofObB1eCbTUpRRpuU4uY7br5JRpsJpVl2IlQi93kZ4U1b5cMjttbswTcsoFFGcKaNo6zRNxYcn9U2iqIIHpW7HXh0og9c2MFCr3UbijUCrRgx1oexbZCGyTBs7J21sDFN-qitkJLF_xALfSvOauH_cBmhKoRU-UK2DbJqC45nBkIp9n5KT_M4jj-t9V7ZC_KHLsEjwk7pXzt3-bPGCdfMekSodDlTtbS6ao-OYOC4f5qBEIBjvVzcgxCC4_vzGoQIHMv5au7jGBzT9fIbCGOf-7Ccrx5ASMAxW6ymPp6A42U6xYkgHPhmQlHW2Vk5UebC5lOzr0ypStd3t_TucrXVpfbFLXJwWFXr2hlv8dLIcW9H2lm8iuLgW8J-w3f8zBbcxBZ302RxM5YLW5Rc0YW30MXdkGNKr8hGPbLpgFNVKOmsKd6dlndSVELqK-q0XdGGO70qlI0Ofe4B31JZsR-mZUlzYdoGJK1GR1z2iGcDRRcq76iSXoVJ4_6y4Vbl6Jbga_4qSqmGl-BxQGWnRK7sXaXLGue1GjVLcLXa5_fp8mSxzseX9KXn4zG4UaFxc6OEv0HeoTzUzuzbW5ud_gI" target="_blank" rel="noopener">
+							<img src="/assets/project/perfboard-designer/stripboard-copper-side.webp" alt="" width="1000" height="620" loading="lazy" decoding="async" class="astro-KIXNHPS4">
+							<div class="astro-KIXNHPS4">
+								<h3 class="astro-KIXNHPS4">555 LED blinker on stripboard</h3>
+								<p class="astro-KIXNHPS4">The classic NE555 astable, laid out on stripboard with the strips cut under the chip.</p>
+								<span class="link-arrow astro-KIXNHPS4">
+									Open in the editor <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-KIXNHPS4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+								</span>
+							</div>
+						</a>
+				</div>
+			</div>
+		</section>
+	</article><section class="section astro-AO22U25R" id="contact" aria-labelledby="contact-title">
+	<div class="container astro-AO22U25R">
+		<div class="cta reveal astro-AO22U25R">
+			<div class="cta-grid dot-grid astro-AO22U25R" aria-hidden="true"></div>
+			<div class="cta-body astro-AO22U25R">
+				<span class="eyebrow astro-AO22U25R">Contact</span>
+				<h2 id="contact-title" class="section-title astro-AO22U25R">Have a project or a role in mind?</h2>
+				<p class="section-lead astro-AO22U25R">
+					I'm happy to talk about web applications, AI agents and developer tools. Email is the fastest
+					way to reach me.
+				</p>
+				<div class="btn-row astro-AO22U25R">
+					<a class="btn btn--primary astro-AO22U25R" href="mailto:maurerkrisztian@gmail.com">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-AO22U25R" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email me
+					</a>
+					<a class="btn btn--ghost astro-AO22U25R" href="/contact">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="astro-AO22U25R" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Contact form
+					</a>
+					<a class="btn btn--ghost astro-AO22U25R" href="https://www.linkedin.com/in/kriszti%C3%A1n-maurer-7681a6192/" target="_blank" rel="noopener">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" class="astro-AO22U25R" fill="currentColor" aria-hidden="true" focusable="false"><path d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4c-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.907 39.907 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186l-.016 67.013ZM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009c-.002-12.157 9.851-22.014 22.008-22.016c12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97v122.16ZM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453"/></svg> LinkedIn
+						</a>
+				</div>
+				<p class="direct astro-AO22U25R">
+					<a href="mailto:maurerkrisztian@gmail.com" class="astro-AO22U25R">maurerkrisztian@gmail.com</a>
+					<span class="sep astro-AO22U25R" aria-hidden="true">·</span>
+					<a href="tel:+36306632363" class="astro-AO22U25R">+36 30 663 2363</a>
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+		</main>
+		<footer class="site-footer astro-ITHSDKBK">
+	<div class="container footer-grid astro-ITHSDKBK">
+		<div class="footer-brand astro-ITHSDKBK">
+			<a href="/" class="brand astro-ITHSDKBK">
+				<span class="brand-mark astro-ITHSDKBK" aria-hidden="true">MK</span>
+				<span class="astro-ITHSDKBK">Maurer Krisztián</span>
+			</a>
+			<p class="astro-ITHSDKBK">Full-stack developer from Hungary. I build web applications, developer tools and AI agents.</p>
+		</div>
+
+		<nav class="footer-links astro-ITHSDKBK" aria-label="Footer">
+			<h2 class="astro-ITHSDKBK">Explore</h2>
+			<ul class="astro-ITHSDKBK">
+				<li class="astro-ITHSDKBK"><a href="/" class="astro-ITHSDKBK">Home</a></li>
+				<li class="astro-ITHSDKBK">
+						<a href="/#projects" class="astro-ITHSDKBK">Projects</a>
+					</li><li class="astro-ITHSDKBK">
+						<a href="/#experience" class="astro-ITHSDKBK">Experience</a>
+					</li><li class="astro-ITHSDKBK">
+						<a href="/blog" class="astro-ITHSDKBK">Blog</a>
+					</li><li class="astro-ITHSDKBK">
+						<a href="/contact" class="astro-ITHSDKBK">Contact</a>
+					</li>
+			</ul>
+		</nav>
+
+		<div class="footer-links astro-ITHSDKBK">
+			<h2 class="astro-ITHSDKBK">Elsewhere</h2>
+			<ul class="astro-ITHSDKBK">
+				<li class="astro-ITHSDKBK">
+						<a href="https://github.com/MaurerKrisztian" target="_blank" rel="noopener me" class="astro-ITHSDKBK">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" class="astro-ITHSDKBK" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+							GitHub
+						</a>
+					</li><li class="astro-ITHSDKBK">
+						<a href="https://www.linkedin.com/in/kriszti%C3%A1n-maurer-7681a6192/" target="_blank" rel="noopener me" class="astro-ITHSDKBK">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" class="astro-ITHSDKBK" fill="currentColor" aria-hidden="true" focusable="false"><path d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4c-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.907 39.907 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186l-.016 67.013ZM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009c-.002-12.157 9.851-22.014 22.008-22.016c12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97v122.16ZM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453"/></svg>
+							LinkedIn
+						</a>
+					</li><li class="astro-ITHSDKBK">
+						<a href="https://dev.to/maurerkrisztian" target="_blank" rel="noopener me" class="astro-ITHSDKBK">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" class="astro-ITHSDKBK" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.826 10.083a.784.784 0 0 0-.468-.175h-.701v4.198h.701a.786.786 0 0 0 .469-.175c.155-.117.233-.292.233-.525v-2.798c.001-.233-.079-.408-.234-.525zM19.236 3H4.764C3.791 3 3.002 3.787 3 4.76v14.48c.002.973.791 1.76 1.764 1.76h14.473c.973 0 1.762-.787 1.764-1.76V4.76A1.765 1.765 0 0 0 19.236 3zM9.195 13.414c0 .755-.466 1.901-1.942 1.898H5.389V8.665h1.903c1.424 0 1.902 1.144 1.903 1.899v2.85zm4.045-3.562H11.1v1.544h1.309v1.188H11.1v1.543h2.142v1.188h-2.498a.813.813 0 0 1-.833-.792V9.497a.813.813 0 0 1 .792-.832h2.539l-.002 1.187zm4.165 4.632c-.531 1.235-1.481.99-1.906 0l-1.548-5.818h1.309l1.193 4.569l1.188-4.569h1.31l-1.546 5.818z"/></svg>
+							DEV.to
+						</a>
+					</li>
+				<li class="astro-ITHSDKBK">
+					<a href="mailto:maurerkrisztian@gmail.com" class="astro-ITHSDKBK">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" class="astro-ITHSDKBK" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+						Email
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="container astro-ITHSDKBK">
+		<div class="footer-bottom astro-ITHSDKBK">
+			<span class="astro-ITHSDKBK">&copy; 2026 Maurer Krisztián</span>
+			<span class="astro-ITHSDKBK">
+				Built with <a href="https://astro.build" target="_blank" rel="noopener" class="astro-ITHSDKBK">Astro</a> ·
+				<a href="https://github.com/MaurerKrisztian/my-portfolio-astro" target="_blank" rel="noopener" class="astro-ITHSDKBK">Source</a>
+			</span>
+		</div>
+	</div>
+</footer>
+
+
+
+		
+	</body>
+</html>
+
+
+
