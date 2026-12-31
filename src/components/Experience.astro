@@ -14,7 +14,6 @@ const [JobTitle, Label, ItemTitle] = headingLevel === 'h1' ? ['h2', 'h3', 'h4'] 
 const byOrder = (a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99);
 const work = {
 	metrix: (await Astro.glob('../content/works/metrix/*.md')).sort(byOrder),
-	exitgame: [],
 };
 ---
 
@@ -22,15 +21,11 @@ const work = {
 	<div class="container">
 		<div class="section-head reveal">
 			<div>
-				<span class="eyebrow">Experience</span>
-				<Title id="experience-title" class="section-title">Where I've worked</Title>
-				<p class="section-lead">
-					Production web software since 2020, lately with AI agents and agentic workflows, plus a stint
-					building hardware for an escape room.
-				</p>
+				<span class="eyebrow">Since 2020</span>
+				<Title id="experience-title" class="section-title">Professional experience</Title>
 			</div>
 			<a class="btn btn--ghost" href="/assets/cv.pdf" target="_blank" rel="noopener">
-				<Icon name="download" /> Download resume
+				<Icon name="download" /> View CV
 			</a>
 		</div>
 
@@ -66,42 +61,16 @@ const work = {
 							</ul>
 						)}
 
-						{(job.code || job.videos) && (
-							<div class="extras">
-								{job.code && (
-									<a class="link-arrow" href={job.code} target="_blank" rel="noopener">
-										<Icon name="github" size={16} /> See the NFC servo lock code
-									</a>
-								)}
-								{job.videos && (
-									<details class="videos-toggle">
-										<summary>
-											<Icon name="play" size={14} /> Show the videos ({job.videos.length})
-										</summary>
-										<div class="videos">
-											{job.videos.map((video) => (
-												<figure>
-													<video
-														src={`${video.src}#t=1`}
-														controls
-														muted
-														playsinline
-														preload="metadata"
-														aria-label={video.label}
-													></video>
-													<figcaption>{video.label}</figcaption>
-												</figure>
-											))}
-										</div>
-									</details>
-								)}
-							</div>
+						{job.caseStudy && (
+							<a class="link-arrow case-study" href={job.caseStudy.href}>
+								{job.caseStudy.label} <Icon name="arrow-right" size={16} />
+							</a>
 						)}
 
 						{work[job.id].length > 0 && (
 							<details class="work">
 								<summary class="work-toggle">
-									<Label class="work-label">Selected work</Label>
+									<Label class="work-label">Explore the technical work</Label>
 										<Icon name="chevron-down" size={18} class="work-chevron" />
 								</summary>
 								<ul class="work-list">
@@ -223,6 +192,8 @@ const work = {
 		color: var(--green);
 	}
 
+	.case-study { margin-top: 1.25rem; }
+
 	.work {
 		margin-top: 1.5rem;
 		border-top: 1px solid var(--line);
@@ -339,73 +310,6 @@ const work = {
 		color: var(--text-faint);
 		font-family: var(--font-mono);
 		font-size: 0.7rem;
-	}
-
-	.extras {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		gap: 1rem 1.75rem;
-		margin-top: 1.5rem;
-		font-size: 0.925rem;
-	}
-
-	.videos-toggle {
-		flex-basis: 100%;
-	}
-
-	.videos-toggle summary {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.45rem 0.9rem;
-		border: 1px solid var(--line-strong);
-		border-radius: 999px;
-		color: var(--text-muted);
-		font-weight: 600;
-		cursor: pointer;
-		list-style: none;
-		transition: color 0.2s, border-color 0.2s;
-	}
-
-	.videos-toggle summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.videos-toggle summary:hover {
-		border-color: var(--accent-line);
-		color: var(--accent-strong);
-	}
-
-	.videos-toggle[open] summary {
-		color: var(--text);
-	}
-
-	.videos {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
-		margin-top: 1rem;
-	}
-
-	.videos figure {
-		width: min(220px, calc(50% - 0.5rem));
-		margin: 0;
-	}
-
-	.videos video {
-		width: 100%;
-		aspect-ratio: 368 / 656;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: #000;
-		object-fit: cover;
-	}
-
-	.videos figcaption {
-		margin-top: 0.5rem;
-		color: var(--text-faint);
-		font-size: 0.8rem;
 	}
 
 	@media (max-width: 640px) {

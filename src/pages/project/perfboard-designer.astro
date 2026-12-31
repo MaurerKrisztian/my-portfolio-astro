@@ -4,32 +4,42 @@ import Icon from '../../components/Icon.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import {
 	PERFBOARD_APP_URL,
+	PERFBOARD_CONTRIBUTORS_URL,
 	PERFBOARD_GUIDE_URL,
 	PERFBOARD_MCP_URL,
 	PERFBOARD_REPO_URL,
+	deskGadget,
 	exampleBoards,
+	stripboardDemoUrl,
+	mediaBase as base,
+	usage,
 } from '../../lib/perfboard';
 
-const base = '/assets/project/perfboard-designer';
-const [, blinker] = exampleBoards;
-
 const clips = [
-	{ id: 'wires', title: 'Wires the way you solder them', text: 'Press W, click one pin, then the other. Empty holes on the way bend the wire.', w: 832, h: 520 },
-	{ id: 'view3d', title: 'One click to 3D', text: 'Orbit the finished board, jump to angled, top or bottom views, export a .glb.', w: 960, h: 600 },
-	{ id: 'nets', title: 'Live nets', text: 'See which pins every wire joins and light a net up on the board.', w: 832, h: 520 },
-	{ id: 'strips-cuts', title: 'Stripboard cuts', text: 'Cut a strip at any hole, for example under a DIP chip, and click again to mend it.', w: 960, h: 562 },
-	{ id: 'polarity', title: 'Catches backwards parts', text: 'LEDs and electrolytic capacitors in the wrong way round are flagged on the supply rails.', w: 960, h: 600 },
-	{ id: 'save-share', title: 'Share a board as a link', text: 'The whole project travels inside the link. No account, no upload.', w: 960, h: 600 },
+	{ id: 'relay', title: 'Switch on a motor', text: 'Flip the switch in 3D and watch the relay power the motor.' },
+	{ id: 'scope', title: 'Trace a signal', text: 'Watch the timer pulses on the oscilloscope as the LEDs light up in sequence.' },
+	{ id: 'esp32', title: 'Run an ESP32 web server', text: 'Switch a lamp on from the simulated weather station’s web page, then off with the button on the board.' },
+	{ id: 'autoroute', title: 'Route the connections', text: 'The router finds paths between pins and checks the wiring against the schematic.' },
+	{ id: 'copper', title: 'Check the copper side', text: 'Flip a stripboard over to inspect the cuts beneath the chip and the solder joints.' },
+	{ id: 'build', title: 'Build it step by step', text: 'Follow the assembly guide in 3D and check off each part as you solder it.' },
 ];
 
 const pairs = [
 	{
-		from: { src: `${base}/hero-board.webp`, w: 1440, h: 960, alt: 'The 2D layout of a board with an Arduino Nano, an NE555, a 74HC14, a 74HC595, LEDs and a potentiometer on a perfboard', label: '2D layout' },
-		to: { src: `${base}/hero-3d.webp`, w: 1440, h: 792, alt: 'The same board rendered in 3D', label: '3D view' },
+		from: { ...deskGadget.layout, label: 'Arduino Nano · 2D simulation' },
+		to: { ...deskGadget.preview, label: 'Same sketch · 3D simulation' },
 	},
 	{
-		from: { src: `${base}/editor-stripboard.webp`, w: 1920, h: 1200, alt: 'An NE555 LED blinker on a stripboard in the editor, with strip cuts under the chip', label: 'Stripboard in the editor' },
-		to: { src: `${base}/stripboard-copper-side.webp`, w: 1000, h: 621, alt: 'The copper side of the same stripboard in 3D, with the cuts and solder joints', label: 'Copper side in 3D' },
+		from: {
+			src: `${base}/editor-stripboard.webp`, width: 1920, height: 1200,
+			alt: 'A 555 LED blinker wired on stripboard with cuts under the timer chip',
+			label: '555 timer · stripboard layout',
+		},
+		to: {
+			src: `${base}/stripboard-copper-side.webp`, width: 1385, height: 998,
+			alt: 'Copper strips on the back of the blinker with five cuts and visible solder joints',
+			label: 'Copper side in 3D',
+		},
 	},
 ];
 
@@ -61,19 +71,19 @@ const internals = [
 	},
 	{
 		icon: 'pen',
-		title: 'Desktop-grade editing',
-		text: 'Undo and redo, multi-select, copy and paste, a context menu, keyboard shortcuts, notes on any hole, custom parts, and projects saved automatically in the browser.',
+		title: 'Saving from two devices',
+		text: 'A Cloudflare Durable Object stores each account’s projects in SQL. Every save carries the revision the device last saw. If another device has saved a newer revision, the server reports a conflict so an older copy can’t silently overwrite it.',
 	},
 ];
 
-const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailwind CSS', 'Model Context Protocol', 'Cloudflare Workers', 'GitHub Pages'];
+const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailwind CSS', 'Model Context Protocol', 'Cloudflare Workers', 'Durable Objects', 'D1', 'R2', 'GitHub Pages'];
 ---
 
 <BaseLayout
 	title="Perfboard Designer: case study | Maurer Krisztián"
-	description="Perfboard Designer, a side project by Maurer Krisztián: a free, open-source browser editor for perfboard and stripboard circuits, with a 3D preview, connectivity checks and an MCP server for AI assistants."
+	description="I built Perfboard Designer, an open-source browser editor for laying out circuits, simulating Arduino sketches and inspecting boards in 3D."
 	image="/assets/project/perfboard-designer/og-image.jpg"
-	imageAlt="A stereo audio amplifier on a perfboard in Perfboard Designer's 3D view"
+	imageAlt={deskGadget.preview.alt}
 	type="article"
 >
 	<article>
@@ -90,9 +100,8 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 					<h1>Perfboard Designer</h1>
 				</div>
 				<p class="cs-lead">
-					A side project from my electronics hobby: a free, open-source layout editor for perfboard and
-					stripboard circuits. Place real parts on a virtual hole grid, check what's connected, and see the
-					finished board in 3D before you solder.
+					I created a browser editor for planning circuits before soldering. As of {usage.date},
+					it had {usage.accounts} registered accounts and {usage.projects} saved projects.
 				</p>
 				<div class="btn-row">
 					<a class="btn btn--primary" href={PERFBOARD_APP_URL} target="_blank" rel="noopener">
@@ -108,7 +117,7 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 				<dl class="meta">
 					<div>
 						<dt>Type</dt>
-						<dd>Side project · hobby</dd>
+						<dd>Open-source circuit editor</dd>
 					</div>
 					<div>
 						<dt>Role</dt>
@@ -120,22 +129,27 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 					</div>
 					<div>
 						<dt>License</dt>
-						<dd>Open source (ISC)</dd>
+						<dd>AGPL-3.0-only</dd>
 					</div>
 				</dl>
 
 				<figure class="frame cs-shot">
-					<div class="frame-bar" aria-hidden="true">
-						<span class="lights"><i></i><i></i><i></i></span>
-						<span class="url">perfboarddesigner.com/app</span>
+					<div class="frame-bar">
+						<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+						<span class="url" aria-hidden="true">perfboarddesigner.com/app</span>
+						<a class="link-arrow" href={deskGadget.href} target="_blank" rel="noopener">
+							Open this Arduino project <Icon name="external" size={14} />
+						</a>
 					</div>
-					<img
-						src={`${base}/editor-perfboard.webp`}
-						width="1920"
-						height="1200"
-						alt="The Perfboard Designer editor with a stereo amplifier laid out on a perfboard: parts library on the left, the board in the middle and the live nets panel on the right"
-						fetchpriority="high"
-					/>
+					<a class="full-size" href={`${base}/editor-perfboard.webp`} aria-label="View the Arduino editor screenshot at full size">
+						<img
+							src={`${base}/editor-perfboard.webp`}
+							width="1920"
+							height="1200"
+							alt="Perfboard Designer running an Arduino Nano sketch with the circuit on the left and its C++ code on the right"
+							fetchpriority="high"
+						/>
+					</a>
 				</figure>
 			</div>
 		</header>
@@ -145,7 +159,7 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 			<div class="container overview">
 				<div class="reveal">
 					<span class="eyebrow">Overview</span>
-					<h2 id="overview-title" class="section-title">Catch the mistake on screen, not at the soldering iron.</h2>
+					<h2 id="overview-title" class="section-title">Catch wiring mistakes before soldering.</h2>
 				</div>
 				<div class="overview-text reveal">
 					<p>
@@ -154,16 +168,21 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 						mistakes show up at the bench, where fixing one means desoldering.
 					</p>
 					<p>
-						Perfboard Designer moves that planning into the browser. You pick real parts from a library of
-						170+ components, from resistors and 555 timers to ESP32 dev boards and amplifier chips, place
-						them on a grid that matches your board, and draw jumper wires exactly where you'll solder them.
-						The editor works out what is connected as you go, flags what looks wrong, and renders the
-						finished board in 3D.
+						In Perfboard Designer you place parts on a grid, draw wires and check the connections against
+						your schematic. You can also run the code that drives the circuit. In the example above,
+						the Arduino sketch makes the eyes on the OLED follow the servo as it turns. Switch to 3D
+						and the same simulation keeps running.
 					</p>
 					<p>
-						It needs no install and no account, and designs stay on your device. It's a hobby project that
-						many people use: I created it and maintain it in my spare time as open source, and other
-						developers <a href="https://perfboarddesigner.com/contributors/" target="_blank" rel="noopener">contribute to it</a>.
+						I maintain the project, respond to bug reports and feature requests on GitHub and Discord,
+						and review community contributions. As of {usage.date}, I’ve merged {usage.communityPRs} pull requests from
+						<a href={PERFBOARD_CONTRIBUTORS_URL}>{usage.contributors} external contributors</a>.
+					</p>
+					<p>
+						The shortest path between two pins can run straight through a chip. The router has to account for how
+						parts are mounted and which side of the board a wire can use. The
+						<a href={`${PERFBOARD_REPO_URL}/blob/main/tests/auto-layout.test.mjs`}>layout tests</a> include a
+						10 × 10 board where all eight electrical connections must fit without crossing the chip’s interior.
 					</p>
 				</div>
 			</div>
@@ -189,8 +208,8 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 								<video
 									src={`${base}/tour/${clip.id}.mp4`}
 									poster={`${base}/tour/${clip.id}.webp`}
-									width={clip.w}
-									height={clip.h}
+									width="800"
+									height="450"
 									muted
 									loop
 									playsinline
@@ -217,23 +236,25 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 						<span class="eyebrow">2D → 3D</span>
 						<h2 id="views-title" class="section-title">The layout you draw, the board you'll build</h2>
 						<p class="section-lead">
-							Every layout opens in a 3D model of the finished board: resistors with their colour bands,
-							chips with labeled pins and every jumper wire. Flip it over to check the copper side.
+							The two Arduino views show the same instant in the running sketch. On the 555 timer board,
+							you can flip the layout over to check the cuts in the copper strips.
 						</p>
 					</div>
 				</div>
 				<div class="pairs">
 					{pairs.map((pair) => (
 						<div class="pair reveal">
-							<figure>
-								<img src={pair.from.src} width={pair.from.w} height={pair.from.h} alt={pair.from.alt} loading="lazy" decoding="async" />
-								<figcaption>{pair.from.label}</figcaption>
-							</figure>
-							<span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={22} /></span>
-							<figure>
-								<img src={pair.to.src} width={pair.to.w} height={pair.to.h} alt={pair.to.alt} loading="lazy" decoding="async" />
-								<figcaption>{pair.to.label}</figcaption>
-							</figure>
+							{[pair.from, pair.to].map(({ label, ...image }, index) => (
+								<>
+									{index === 1 && <span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={22} /></span>}
+									<figure>
+										<a class="full-size" href={image.src} aria-label={`View ${label} at full size`}>
+											<img {...image} loading="lazy" decoding="async" />
+										</a>
+										<figcaption>{label}</figcaption>
+									</figure>
+								</>
+							))}
 						</div>
 					))}
 				</div>
@@ -253,7 +274,7 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 						</p>
 					</div>
 				</div>
-				<div class="embed frame reveal" data-embed data-src={blinker.href}>
+				<div class="embed frame reveal" data-embed data-src={stripboardDemoUrl}>
 					<div class="frame-bar" aria-hidden="true">
 						<span class="lights"><i></i><i></i><i></i></span>
 						<span class="url">perfboarddesigner.com/app</span>
@@ -279,7 +300,7 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 				</div>
 				<p class="embed-note">
 					Prefer a full window?
-					<a href={blinker.href} target="_blank" rel="noopener">Open this board in a new tab</a>
+					<a href={stripboardDemoUrl} target="_blank" rel="noopener">Open this board in a new tab</a>
 					or <a href={PERFBOARD_APP_URL} target="_blank" rel="noopener">start an empty one</a>.
 				</p>
 			</div>
@@ -293,8 +314,9 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 						<span class="eyebrow">Under the hood</span>
 						<h2 id="internals-title" class="section-title">How it's built</h2>
 						<p class="section-lead">
-							TypeScript throughout: a React UI over an editor core that draws the board on an HTML5 canvas,
-							with no state library, bundled by Vite and served from GitHub Pages.
+							I started Perfboard Designer to learn HTML Canvas. In 2026 I began using coding agents
+							extensively, including to generate 2D and 3D component models. My hardest design problem
+							was keeping those changes from breaking other parts of the editor.
 						</p>
 					</div>
 				</div>
@@ -307,6 +329,26 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 						</li>
 					))}
 				</ul>
+				<p class="storage">
+					I designed the browser editor and MCP server to share the same board-editing logic.
+					A change that makes this code depend on the browser could break the server even if the
+					editor still works. I document the <a href={`${PERFBOARD_REPO_URL}/blob/main/ARCHITECTURE.md`}>dependency rules</a>
+					for coding agents and contributors. <a href={`${PERFBOARD_REPO_URL}/blob/main/.eslintrc.cjs`}>ESLint flags</a>
+					forbidden imports and browser globals in the shared code.
+				</p>
+				<p class="storage">
+					Tests cover behavior that an import check can’t catch. When you rotate a board, the pins
+					have to stay connected to the same wires. A
+					<a href={`${PERFBOARD_REPO_URL}/blob/main/tests/panels.test.mjs`}>regression test</a>
+					turns a populated board through four orientations and checks pin identities, wire bends,
+					copper cuts and assembly steps.
+				</p>
+				<p class="storage">
+					I manage the domain and deploy the backend on Cloudflare. The <a href="https://builds.perfboarddesigner.com/">community gallery</a> needs a different storage model from private projects.
+					Anyone can browse builds across accounts, so the gallery uses a shared
+					<a href={`${PERFBOARD_REPO_URL}/blob/main/mcp/src/build-posts/database.ts`}>D1 database with indexes for recent and popular posts</a>.
+					Photos and board images live in R2.
+				</p>
 				<div class="stack reveal">
 					<span class="stack-label">Stack</span>
 					<ul class="chips">
@@ -324,23 +366,27 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 						<span class="eyebrow">Open a board</span>
 						<h2 id="examples-title" class="section-title">Example boards</h2>
 						<p class="section-lead">
-							Each link opens a copy of the board in the editor. The project travels in the link itself,
-							generated from the project file when this site was built.
+							Open a copy to explore the wiring, or run the circuit in the simulator.
 						</p>
 					</div>
 				</div>
 				<div class="examples">
 					{exampleBoards.map((board) => (
-						<a class="example card reveal" href={board.href} target="_blank" rel="noopener">
-							<img src={board.image} alt="" width="1000" height="620" loading="lazy" decoding="async" />
-							<div>
+						<div class="example card reveal">
+							<img src={board.image} alt="" loading="lazy" decoding="async" />
+							<div class="example-body">
 								<h3>{board.name}</h3>
 								<p>{board.description}</p>
-								<span class="link-arrow">
-									Open in the editor <Icon name="external" />
-								</span>
+								<div class="example-links">
+									<a class="link-arrow" href={board.href} target="_blank" rel="noopener" aria-label={`Open editor with ${board.name}`}>
+										Open editor <Icon name="external" />
+									</a>
+									<a class="btn btn--ghost btn--sm" href={`${board.href}&run=1`} target="_blank" rel="noopener" aria-label={`Run ${board.name} in the simulator`}>
+										<Icon name="play" size={15} /> Run
+									</a>
+								</div>
 							</div>
-						</a>
+						</div>
 					))}
 				</div>
 			</div>
@@ -351,6 +397,8 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 </BaseLayout>
 
 <style>
+	.storage { margin-top: 1.5rem; max-width: 80ch; color: var(--text-soft); }
+
 	/* ---------- Header ---------- */
 	.cs-hero {
 		position: relative;
@@ -513,6 +561,16 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 		width: 100%;
 	}
 
+	.full-size {
+		display: block;
+		cursor: zoom-in;
+	}
+
+	.frame-bar .link-arrow {
+		margin-left: auto;
+		font-size: 0.8rem;
+	}
+
 	/* ---------- Overview ---------- */
 	.overview {
 		display: grid;
@@ -542,7 +600,7 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 	}
 
 	.clip-media {
-		aspect-ratio: 16 / 10;
+		aspect-ratio: 16 / 9;
 		border-bottom: 1px solid var(--line);
 		background: #0e1116;
 	}
@@ -589,10 +647,10 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 	.pair img {
 		width: 100%;
 		aspect-ratio: 16 / 10;
-		object-fit: cover;
+		object-fit: contain;
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
-		background: #0d1015;
+		background: #0b1512;
 	}
 
 	.pair figcaption {
@@ -727,38 +785,36 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 	/* ---------- Examples ---------- */
 	.examples {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1.25rem;
 	}
 
 	.example {
 		display: grid;
-		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
 		overflow: hidden;
-		color: inherit;
-		text-decoration: none;
 		transition: transform 0.25s var(--ease-out), border-color 0.25s;
 	}
 
 	.example:hover {
 		transform: translateY(-3px);
 		border-color: var(--accent-line);
-		color: inherit;
 	}
 
 	.example img {
 		width: 100%;
-		height: 100%;
-		min-height: 180px;
-		object-fit: cover;
-		border-right: 1px solid var(--line);
+		aspect-ratio: 16 / 10;
+		padding: 1rem;
+		object-fit: contain;
+		background: #0b1512;
+		border-bottom: 1px solid var(--line);
 	}
 
-	.example div {
+	.example-body {
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
-		padding: 1.4rem;
+		padding: 1.15rem;
 	}
 
 	.example h3 {
@@ -772,9 +828,25 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 		font-size: 0.9rem;
 	}
 
-	.example .link-arrow {
+	.example-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.5rem;
 		margin-top: auto;
+		padding-top: 0.5rem;
 		font-size: 0.9rem;
+	}
+
+	.example .link-arrow::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.example .btn {
+		position: relative;
 	}
 
 	/* ---------- Responsive ---------- */
@@ -783,13 +855,32 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 		.internals {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+	}
 
+	@media (max-width: 860px) {
 		.examples {
 			grid-template-columns: 1fr;
 		}
 	}
 
+	@media (min-width: 641px) and (max-width: 860px) {
+		.example {
+			grid-template-columns: 2fr 3fr;
+			grid-template-rows: auto;
+		}
+
+		.example img {
+			height: 100%;
+			border-right: 1px solid var(--line);
+			border-bottom: 0;
+		}
+	}
+
 	@media (max-width: 800px) {
+		.cs-shot .url {
+			display: none;
+		}
+
 		.overview {
 			grid-template-columns: 1fr;
 		}
@@ -823,15 +914,6 @@ const stack = ['TypeScript', 'React', 'HTML5 Canvas', 'three.js', 'Vite', 'Tailw
 
 		.launch p {
 			display: none;
-		}
-
-		.example {
-			grid-template-columns: 1fr;
-		}
-
-		.example img {
-			border-right: 0;
-			border-bottom: 1px solid var(--line);
 		}
 
 		.url {

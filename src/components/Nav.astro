@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { navLinks, site } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => !href.includes('#') && (href === path || (href !== '/' && path.startsWith(href)));
+const isActive = (href: string) => href.replace(/\/$/, '') === path;
 ---
 
 <header class="site-header" data-nav>
@@ -25,7 +25,7 @@ const isActive = (href: string) => !href.includes('#') && (href === path || (hre
 			</ul>
 			<a class="btn btn--ghost btn--sm nav-cv" href={site.cv} target="_blank" rel="noopener">
 				<Icon name="download" size={16} />
-				Resume
+				View CV
 			</a>
 		</nav>
 
@@ -162,6 +162,8 @@ const isActive = (href: string) => !href.includes('#') && (href === path || (hre
 			top: 100%;
 			left: 0;
 			right: 0;
+			max-height: calc(100dvh - var(--header-h));
+			overflow-y: auto;
 			flex-direction: column;
 			align-items: stretch;
 			gap: 1rem;

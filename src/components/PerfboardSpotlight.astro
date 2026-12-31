@@ -1,149 +1,99 @@
 ---
 import Icon from './Icon.astro';
-import { PERFBOARD_APP_URL, PERFBOARD_REPO_URL } from '../lib/perfboard';
-
-const tags = ['TypeScript', 'React', 'Canvas', 'three.js', 'MCP server'];
+import { deskGadget } from '../lib/perfboard';
 ---
 
-<article class="spotlight card reveal" aria-labelledby="spotlight-title">
-	<a class="media" href="/project/perfboard-designer" tabindex="-1" aria-hidden="true">
-		<img
-			src="/assets/project/perfboard-designer/hero-amp-3d.webp"
-			width="1440"
-			height="792"
-			alt=""
-			loading="lazy"
-			decoding="async"
-		/>
+<figure>
+	<input class="sr-only" type="radio" name="board-view" aria-label="3D preview" id="preview" checked />
+	<input class="sr-only" type="radio" name="board-view" aria-label="2D layout" id="layout" />
+	<a class="stage" href="/project/perfboard-designer/" aria-label="Read the Perfboard Designer case study">
+		<img class="preview" {...deskGadget.preview} fetchpriority="high" />
+		<img class="layout" {...deskGadget.layout} decoding="async" fetchpriority="low" />
 	</a>
-	<div class="body">
-		<span class="kicker">Open source · Electronics hobby</span>
-		<h3 id="spotlight-title"><a href="/project/perfboard-designer">Perfboard Designer</a></h3>
-		<p>
-			Electronics is a hobby of mine, and this is the side project that came out of it: a free, open-source
-			browser editor for laying out perfboard and stripboard circuits, with a 3D preview of the finished
-			board. Its MCP server lets AI assistants such as Claude design a board and hand back a link to it.
-		</p>
-		<p class="community">
-			<Icon name="heart" size={16} />
-			<span>
-				Used by many people, and other developers
-				<a href="https://perfboarddesigner.com/contributors/" target="_blank" rel="noopener">contribute to it</a>.
-			</span>
-		</p>
-		<ul class="chips" aria-label="Technologies">
-			{tags.map((tag) => <li class="chip">{tag}</li>)}
-		</ul>
-		<div class="links">
-			<a class="link-arrow" href="/project/perfboard-designer">Case study <Icon name="arrow-right" /></a>
-			<a href={PERFBOARD_APP_URL} target="_blank" rel="noopener"><Icon name="external" size={15} /> Live app</a>
-			<a href={PERFBOARD_REPO_URL} target="_blank" rel="noopener"><Icon name="github" size={15} /> Code</a>
+	<figcaption>
+		<a href="/project/perfboard-designer/">Perfboard Designer <Icon name="arrow-right" size={16} /></a>
+		<div class="switch">
+			<label for="preview"><Icon name="box" size={15} /> 3D</label>
+			<label for="layout"><Icon name="layers" size={15} /> 2D</label>
 		</div>
-	</div>
-</article>
+	</figcaption>
+</figure>
 
 <style>
-	.spotlight {
+	figure {
+		position: relative;
+		margin: 0;
+		min-width: 0;
+	}
+
+	.stage {
 		display: grid;
-		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-		overflow: hidden;
+		place-items: center;
+		aspect-ratio: 5 / 3;
+		mix-blend-mode: screen;
+		filter: contrast(1.2);
 	}
 
-	.media {
-		display: block;
-		min-height: 100%;
-		background: #0d1015;
-	}
-
-	.media img {
+	img {
+		grid-area: 1 / 1;
 		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transition: transform 0.6s var(--ease-out);
 	}
 
-	.spotlight:hover .media img {
-		transform: scale(1.03);
+	.layout {
+		width: 86%;
+		border-radius: 5px;
+		display: none;
 	}
 
-	.body {
+	#layout:checked ~ .stage .preview { display: none; }
+	#layout:checked ~ .stage .layout { display: block; }
+
+	figcaption, figcaption a, .switch, label {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.9rem;
-		padding: clamp(1.4rem, 3.5vw, 2.25rem);
+		align-items: center;
+		gap: 0.5rem;
 	}
 
-	.kicker {
-		color: var(--text-faint);
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
+	figcaption {
+		justify-content: space-between;
+		margin: 1.15rem 5% 0;
+		font-size: 0.93rem;
+		font-weight: 600;
 	}
 
-	h3 {
-		font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
-		font-weight: 800;
-		letter-spacing: -0.03em;
-	}
-
-	h3 a {
+	figcaption a {
 		color: var(--text);
 		text-decoration: none;
 	}
 
-	h3 a:hover {
-		color: var(--accent-strong);
+	figcaption :global(svg), figcaption a:hover { color: var(--accent); }
+	.switch {
+		gap: 0;
+		padding: 3px;
+		background: var(--bg);
+		border: 1px solid var(--line-strong);
+		border-radius: 10px;
 	}
 
-	p {
+	label {
+		padding: 0.45rem 0.8rem;
 		color: var(--text-muted);
-		font-size: 0.95rem;
-		line-height: 1.65;
+		border-radius: 7px;
+		font: 500 0.82rem var(--font-mono);
+		cursor: pointer;
 	}
 
-	.community {
-		display: flex;
-		align-items: center;
-		gap: 0.55rem;
-		color: var(--text-soft);
-	}
-
-	.community :global(svg) {
-		flex: none;
-		color: var(--accent);
-	}
-
-	.links {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 1.25rem;
-		margin-top: 0.25rem;
-	}
-
-	.links a:not(.link-arrow) {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		color: var(--text-muted);
-		font-size: 0.9rem;
-		font-weight: 600;
-		text-decoration: none;
-	}
-
-	.links a:not(.link-arrow):hover {
+	label:hover { color: var(--text); }
+	label :global(svg) { color: inherit; }
+	#preview:checked ~ figcaption [for="preview"],
+	#layout:checked ~ figcaption [for="layout"] {
 		color: var(--accent-strong);
+		background: var(--accent-soft);
 	}
 
-	@media (max-width: 800px) {
-		.spotlight {
-			grid-template-columns: 1fr;
-		}
-
-		.media {
-			aspect-ratio: 16 / 9;
-		}
+	input:focus-visible ~ figcaption .switch { outline: 2px solid var(--accent); }
+	@media (max-width: 540px) {
+		figcaption { margin-inline: 0; font-size: 0.85rem; }
+		label { padding: 0.5rem; gap: 0.3rem; }
 	}
 </style>

@@ -25,8 +25,8 @@ export const projects: Project[] = [
 	{
 		title: 'Perfboard Designer',
 		summary:
-			'My electronics-hobby side project, used by many people and improved by other contributors: a free, open-source browser editor for perfboard and stripboard circuits, with a 3D preview and an MCP server so AI assistants can lay out boards.',
-		category: 'Open source · Electronics hobby',
+			'An open-source browser editor for perfboard and stripboard circuits, with a 3D preview and an MCP server so AI assistants can lay out boards.',
+		category: 'Open source · Electronics',
 		icon: 'cpu',
 		tags: ['TypeScript', 'React', 'Canvas', 'three.js', 'MCP'],
 		href: '/project/perfboard-designer',
@@ -39,9 +39,9 @@ export const projects: Project[] = [
 	{
 		title: 'Ollama Agent Studio',
 		summary:
-			'A privacy-first AI coding agent that runs entirely on local Ollama models: a React web UI, an interactive CLI and a REST server, with file, search, web and terminal tools, approval gates and persistent project memory.',
+			'I built a coding agent harness for local models with a React UI and CLI. It keeps project memory, asks before running commands and verifies each benchmark task in a fresh Docker container.',
 		short: 'A coding agent that runs entirely on local Ollama models, with file, search, web and terminal tools, approval gates and project memory.',
-		category: 'AI agents · Local LLMs',
+		category: 'Agent harness',
 		icon: 'bot',
 		tags: ['TypeScript', 'React', 'Node.js', 'Ollama', 'Docker'],
 		href: gh('ollama-agent'),
@@ -51,19 +51,35 @@ export const projects: Project[] = [
 	{
 		title: 'Two-step LLM tool calling',
 		summary:
-			'Lets the model pick the tools it needs from one-line descriptions, then sends full schemas only for those. In its benchmark it cut total tokens by 42% with 11 tools and by up to 92% on larger tool registries.',
+			'I tested whether sending fewer tool definitions helps. Across eight cases with 11 tools, both approaches passed every case. Two-step used 42% fewer tokens but took 13% longer.',
 		short: 'Sends full tool schemas only for the tools the model picks, cutting tokens by up to 92% on large tool registries in its benchmark.',
-		category: 'AI · Tool calling',
+		category: 'LLM evaluation',
 		icon: 'zap',
 		tags: ['TypeScript', 'OpenAI API', 'Ollama', 'Benchmarks'],
-		href: gh('two-step-llm-tool-call'),
+		href: '/project/tool-calling/',
 		links: [
+			{ label: 'Results', href: '/project/tool-calling/', icon: 'file' },
 			{ label: 'Code', href: gh('two-step-llm-tool-call'), icon: 'github' },
 			{
 				label: 'Article',
 				href: 'https://dev.to/maurerkrisztian/make-the-openai-function-calling-work-better-and-cheaper-with-a-two-step-function-call-1p96',
 				icon: 'file',
 			},
+		],
+		selected: true,
+	},
+	{
+		title: 'Framelumo',
+		summary:
+			'I built a browser toolkit for editing video, audio, images and PDFs. Files stay on the device. A Playwright test trims a clip, exports it and checks the actual MP4 video and audio tracks.',
+		category: 'In-browser media',
+		icon: 'video',
+		tags: ['TypeScript', 'React', 'WebCodecs', 'Playwright'],
+		href: 'https://framelumo.com/',
+		links: [
+			{ label: 'Live app', href: 'https://framelumo.com/', icon: 'external' },
+			{ label: 'Code', href: gh('framelumo'), icon: 'github' },
+			{ label: 'Test', href: gh('framelumo/blob/main/e2e/tests/video-editor.spec.ts'), icon: 'check' },
 		],
 		selected: true,
 	},

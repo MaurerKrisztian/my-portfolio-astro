@@ -4,71 +4,20 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PerfboardSpotlight from '../components/PerfboardSpotlight.astro';
 import Experience from '../components/Experience.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { site, socials } from '../data/site';
 import { selectedProjects } from '../data/projects';
-import { getHomeArticles, DEVTO_PROFILE } from '../lib/devto';
+import { PERFBOARD_CONTRIBUTORS_URL, PERFBOARD_REPO_URL, usage } from '../lib/perfboard';
+import { DEVTO_PROFILE, getHomeArticles } from '../lib/devto';
 
 const articles = await getHomeArticles();
-
-const focus = [
-	{
-		icon: 'server',
-		title: 'Full-stack web development',
-		text: 'Node.js and NestJS APIs, Angular and React front-ends, MongoDB and Docker. My day job since 2020.',
-	},
-	{
-		icon: 'bot',
-		title: 'AI agents & agentic workflows',
-		text: 'Agents and workflows on local open-source models and Claude, with tool calling and MCP servers.',
-	},
-	{
-		icon: 'check',
-		title: 'Testing & developer tooling',
-		text: 'Testing frameworks, GitHub Actions, CLI tools and automation that take repetitive work off a team.',
-	},
+const skills = [
+	['Backend', 'TypeScript, Node.js, NestJS, Express, MongoDB, Redis, SQL (Cloudflare D1), Socket.IO'],
+	['Frontend', 'React, Angular, Vue, Canvas, WebGL, three.js'],
+	['AI engineering', 'Agent harnesses, tool calling, MCP, Claude, Ollama, Python, LLM evaluation'],
+	['Testing', 'Jest, Vitest, Playwright, end-to-end testing, visual testing, AI-assisted testing'],
+	['Delivery', 'GitLab CI, Docker, Linux, GitHub Actions, Cloudflare Workers, D1, R2, Durable Objects'],
 ];
-
-const toolbox = [
-	{ name: 'Languages', icon: 'code', items: ['TypeScript', 'JavaScript', 'Python', 'HTML & SCSS'] },
-	{
-		name: 'Back end',
-		icon: 'server',
-		items: ['Node.js', 'NestJS', 'Express', 'REST APIs', 'Socket.IO', 'MongoDB', 'Redis', 'Job queues'],
-	},
-	{
-		name: 'Front end',
-		icon: 'monitor',
-		items: ['Angular', 'React', 'Vue', 'Astro', 'HTML5 Canvas', 'WebGL', 'three.js'],
-	},
-	{
-		name: 'AI & agents',
-		icon: 'bot',
-		items: [
-			'Agentic workflows',
-			'Tool / function calling',
-			'MCP servers',
-			'Claude',
-			'Ollama',
-			'Open-source models',
-			'OpenAI API',
-			'Embeddings & vector search',
-			'LLM benchmarking',
-		],
-	},
-	{
-		name: 'Testing, DevOps & tooling',
-		icon: 'terminal',
-		items: ['Testing frameworks', 'Docker', 'GitHub Actions', 'Linux servers', 'Git', 'Vite', 'Webpack', 'Swagger'],
-	},
-	{
-		name: 'Hobby: electronics',
-		icon: 'cpu',
-		items: ['Arduino', 'Raspberry Pi', 'ESP8266'],
-	},
-];
-
 const personJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'Person',
@@ -76,478 +25,251 @@ const personJsonLd = {
 	url: site.url,
 	jobTitle: site.role,
 	address: { '@type': 'PostalAddress', addressCountry: 'HU' },
-	knowsAbout: ['TypeScript', 'Node.js', 'NestJS', 'Angular', 'React', 'AI agents', 'Model Context Protocol', 'Claude', 'Ollama'],
+	knowsAbout: ['TypeScript', 'Node.js', 'NestJS', 'Angular', 'React', 'AI agents', 'Model Context Protocol', 'WebGL'],
 	sameAs: socials.map((social) => social.href),
 };
 ---
 
-<BaseLayout jsonLd={personJsonLd} type="profile">
-	<!-- Hero -->
+<BaseLayout title={`${site.name} | ${site.role} · TypeScript & Node.js`} jsonLd={personJsonLd} type="profile">
 	<section class="hero" aria-labelledby="hero-title">
-		<div class="hero-grid-bg dot-grid" aria-hidden="true"></div>
+		<div class="dot-grid" aria-hidden="true"></div>
 		<div class="container hero-grid">
-			<div class="hero-copy">
-				<p class="status">
-					<span class="led" aria-hidden="true"></span>
-					{site.role} · {site.location}
-				</p>
+			<div class="intro">
+				<p class="status">Hungary · Open to local and remote offers</p>
 				<h1 id="hero-title">{site.name}</h1>
-				<p class="tagline">I build web applications and <span class="text-gradient">AI&nbsp;agents</span>.</p>
-				<p class="intro">
-					Full-stack developer since 2020: Node.js and NestJS APIs, Angular and React front-ends, MongoDB, Docker
-					and WebGL 3D. I also build AI agents and agentic workflows on local open-source models and Claude, and
-					I write about what I build on my <a href="/blog">blog</a>.
+				<p class="role">{site.role}</p>
+				<p class="lead">
+					At Metrix, I helped design and build a shared CMS and backend services used across 100+ projects.
+					I also designed an AI assistant that developers and client-facing teams use to investigate issues.
 				</p>
 				<div class="btn-row">
-					<a class="btn btn--primary" href="#projects">
-						See my work <Icon name="arrow-right" />
-					</a>
-					<a class="btn btn--ghost" href={site.cv} target="_blank" rel="noopener">
-						<Icon name="download" /> Download resume
-					</a>
+					<a class="btn btn--primary" href={`mailto:${site.email}`}><Icon name="mail" /> Get in touch</a>
+					<a class="btn btn--ghost" href={site.cv} download="Maurer-Krisztian-CV.pdf"><Icon name="download" /> Download CV</a>
 				</div>
-				<ul class="socials" aria-label="Profiles">
+				<div class="profiles">
 					{socials.map((social) => (
-						<li>
-							<a href={social.href} target="_blank" rel="noopener me" aria-label={social.name} title={social.name}>
-								<Icon name={social.icon} size={20} />
-							</a>
-						</li>
-					))}
-					<li>
-						<a href={`mailto:${site.email}`} aria-label="Email" title="Email">
-							<Icon name="mail" size={20} />
+						<a href={social.href} target="_blank" rel="noopener me">
+							<Icon name={social.icon} size={17} /> {social.name}
 						</a>
-					</li>
-				</ul>
-			</div>
-
-			<div class="focus-panel card">
-				<h2 id="focus-title" class="focus-label">What I do</h2>
-				<ul class="focus-list">
-					{focus.map((item) => (
-						<li>
-							<span class="focus-icon" aria-hidden="true"><Icon name={item.icon} size={20} /></span>
-							<div>
-								<h3>{item.title}</h3>
-								<p>{item.text}</p>
-							</div>
-						</li>
 					))}
-				</ul>
+				</div>
 			</div>
+			<PerfboardSpotlight />
 		</div>
 	</section>
 
-	<!-- Personal projects -->
-	<section class="section" id="projects" aria-labelledby="projects-title">
-		<div class="container">
-			<div class="section-head reveal">
-				<div>
-					<span class="eyebrow">Projects</span>
-					<h2 id="projects-title" class="section-title">Personal projects</h2>
-					<p class="section-lead">Things I build in my own time, all open source.</p>
+	<section id="projects" aria-labelledby="project-title">
+		<div class="container featured">
+			<div>
+				<span class="eyebrow">Open source · Creator & maintainer</span>
+				<h2 id="project-title" class="section-title">Perfboard Designer</h2>
+				<p>I built a browser editor that helps electronics makers catch wiring mistakes before they solder.
+					The editor and MCP server use the same circuit model to check connections.</p>
+				<div class="actions">
+					<a class="link-arrow" href="/project/perfboard-designer/">Case study <Icon name="arrow-right" /></a>
+					<a class="link-arrow" href="/project/perfboard-designer/#try-it">Try the editor <Icon name="play" /></a>
+					<a class="link-arrow" href={PERFBOARD_REPO_URL}>Code <Icon name="github" /></a>
 				</div>
-				<a class="link-arrow" href="https://github.com/MaurerKrisztian" target="_blank" rel="noopener">All projects <Icon name="external" /></a>
 			</div>
-			<PerfboardSpotlight />
-			<div class="short-grid reveal">
-				{selectedProjects.map((project) => <ProjectCard project={project} compact />)}
+			<div class="usage">
+				<dl>
+					<div><dt>Accounts</dt><dd>{usage.accounts}</dd></div>
+					<div><dt>Saved projects</dt><dd>{usage.projects}</dd></div>
+					<div>
+						<dt>
+							<a href={PERFBOARD_CONTRIBUTORS_URL} aria-label="View external contributors with merged pull requests">
+								Contributors <Icon name="external" size={14} />
+							</a>
+						</dt>
+						<dd>{usage.contributors}</dd>
+					</div>
+				</dl>
+				<p>As of {usage.date}</p>
 			</div>
 		</div>
 	</section>
 
 	<Experience />
 
-	<!-- About & toolbox -->
-	<section class="section" id="about" aria-labelledby="about-title">
-		<div class="container about-grid">
-			<div class="about-copy reveal">
-				<span class="eyebrow">About</span>
-				<h2 id="about-title" class="section-title">A hobby that became a profession.</h2>
-				<p>
-					Programming has always been a hobby for me, not just a job. I'm largely self-taught, I learn new
-					tools quickly, and I like problems that cut across layers: APIs and databases, interactive
-					front-ends, 3D in the browser, and AI agents that get real work done through tools.
-				</p>
-				<p>
-					Lately most of my experiments are about LLMs: agentic workflows, MCP servers and open-source models
-					running locally.
-				</p>
-				<dl class="facts">
-					<div>
-						<dt><Icon name="map-pin" size={16} /> Based in</dt>
-						<dd>{site.location}</dd>
-					</div>
-					<div>
-						<dt><Icon name="briefcase" size={16} /> Experience</dt>
-						<dd>Professional since 2020</dd>
-					</div>
-					<div>
-						<dt><Icon name="globe" size={16} /> Languages</dt>
-						<dd>Hungarian (native), English (B2)</dd>
-					</div>
-					<div>
-						<dt><Icon name="heart" size={16} /> Interests</dt>
-						<dd>AI agents, automation, clean code, electronics</dd>
-					</div>
-				</dl>
+	<section class="section" id="open-source" aria-labelledby="more-title">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<span class="eyebrow">More open source</span>
+					<h2 class="section-title" id="more-title">Selected projects</h2>
+				</div>
+				<a class="link-arrow" href="https://github.com/MaurerKrisztian?tab=repositories">All repositories <Icon name="external" /></a>
 			</div>
+			<div class="projects">
+				{selectedProjects.map((project) => <ProjectCard project={project} />)}
+			</div>
+			<p class="contributions">
+				I’ve also contributed to
+				<a href="https://github.com/nestjs/nest/pull/11555">NestJS dependency injection types</a>,
+				<a href="https://github.com/metadevpro/openapi3-ts/pull/91">OpenAPI path merging</a> and
+				<a href="https://github.com/novuhq/novu/pull/888">team management in Novu</a>.
+			</p>
+		</div>
+	</section>
 
-			<div class="toolbox card reveal">
-				<h3>Toolbox</h3>
-				{toolbox.map((group) => (
-					<div class="group">
-						<h4>
-							<Icon name={group.icon} size={16} />
-							{group.name}
-						</h4>
-						<ul class="chips">
-							{group.items.map((item) => <li class="chip">{item}</li>)}
-						</ul>
-					</div>
+	<section class="section" id="about" aria-labelledby="about-title">
+		<div class="container split">
+			<div>
+				<span class="eyebrow">About me</span>
+				<h2 class="section-title" id="about-title">How I work</h2>
+				<p>I’m often given a problem or an idea and the freedom to figure out how to solve it.
+					I research different approaches, discuss trade-offs with the team and take solutions
+					from concept to production. I also regularly propose improvements to existing systems
+					and development workflows.</p>
+				<p>I’ve spent the past three years working remotely, collaborating through GitLab,
+					documenting technical decisions and reviewing code. I’ve also mentored junior developers.</p>
+				<p>AI is part of my everyday development workflow. I build tools that help agents understand
+					codebases, run tests and verify their work. I take responsibility for the architecture,
+					code quality and final result.</p>
+				<p>Outside work, I enjoy experimenting with electronics, microcontrollers and integrated circuits.
+					<a href="/project/perfboard-designer/">Perfboard Designer</a> started as a way to learn
+					HTML Canvas and grew into an open-source project I maintain alongside its community.</p>
+				<p><strong>Hungarian</strong> (native) · <strong>English</strong></p>
+			</div>
+			<dl class="skills">
+				{skills.map(([label, tools]) => <div><dt>{label}</dt><dd>{tools}</dd></div>)}
+			</dl>
+		</div>
+	</section>
+
+	<section class="section" id="blog" aria-labelledby="blog-title">
+		<div class="container split">
+			<div>
+				<span class="eyebrow">On DEV</span>
+				<h2 class="section-title" id="blog-title">Selected writing</h2>
+				<a class="link-arrow" href={DEVTO_PROFILE} target="_blank" rel="noopener me">
+					All posts <Icon name="external" />
+				</a>
+			</div>
+			<div class="writing">
+				{articles.map((article) => (
+					<a href={article.url} target="_blank" rel="noopener">
+						<span>
+							<span class="writing-meta">
+								{article.topic}{article.readingTime > 0 && ` · ${article.readingTime} min read`}
+							</span>
+							{article.title}
+						</span>
+						<Icon name="external" size={18} />
+					</a>
 				))}
 			</div>
 		</div>
 	</section>
-
-	<!-- Blog -->
-	<section class="section" id="blog" aria-labelledby="blog-title">
-		<div class="container">
-			<div class="section-head reveal">
-				<div>
-					<span class="eyebrow">Blog</span>
-					<h2 id="blog-title" class="section-title">From the blog</h2>
-					<p class="section-lead">
-						I write about what I build and learn: side projects, TypeScript and AI tooling.
-					</p>
-				</div>
-				<a class="link-arrow" href="/blog">All posts <Icon name="arrow-right" /></a>
-			</div>
-			{articles.length > 0 ? (
-				<div class="article-grid reveal">
-					{articles.map((article, index) => <ArticleCard article={article} pinned={index === 0} />)}
-				</div>
-			) : (
-				<div class="writing-fallback card reveal">
-					<p>Read my posts about side projects, TypeScript and AI tooling on the blog.</p>
-					<div class="btn-row">
-						<a class="btn btn--ghost" href="/blog">Open the blog</a>
-						<a class="btn btn--ghost" href={DEVTO_PROFILE} target="_blank" rel="noopener">
-							<Icon name="devto" /> DEV.to
-						</a>
-					</div>
-				</div>
-			)}
-		</div>
-	</section>
-
 	<ContactCta />
 </BaseLayout>
 
 <style>
-	/* ---------- Hero ---------- */
 	.hero {
 		position: relative;
-		overflow: hidden;
-		padding-block: clamp(56px, 8vw, 112px) clamp(64px, 8vw, 112px);
-		border-bottom: 1px solid var(--line);
-		background: radial-gradient(900px 520px at 88% 10%, var(--glow-warm), transparent 65%),
-			radial-gradient(900px 640px at 5% 100%, var(--glow-cool), transparent 70%);
+		background: radial-gradient(ellipse 52% 85% at 75% 48%, #12251f, transparent 80%),
+			radial-gradient(ellipse 42% 70% at 10% 110%, #141c2c, transparent 95%);
 	}
 
-	.hero-grid-bg {
+	.dot-grid {
 		position: absolute;
 		inset: 0;
-		-webkit-mask-image: radial-gradient(ellipse 75% 70% at 65% 35%, #000 10%, transparent 75%);
-		mask-image: radial-gradient(ellipse 75% 70% at 65% 35%, #000 10%, transparent 75%);
+		pointer-events: none;
+		mask-image: linear-gradient(100deg, transparent 20%, black 70%, transparent);
 	}
 
-	.hero-grid {
-		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-		align-items: center;
-		gap: clamp(2.5rem, 5vw, 4.5rem);
-	}
-
-	.status {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6rem;
-		padding: 0.4rem 0.85rem 0.4rem 0.7rem;
-		border: 1px solid var(--line-strong);
-		border-radius: 999px;
-		background: rgba(15, 18, 23, 0.8);
-		color: var(--text-muted);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
-	}
-
-	.led {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--green);
-		box-shadow: 0 0 0 3px var(--green-soft), 0 0 12px var(--green);
-	}
-
-	h1 {
-		margin-top: 1.4rem;
-		font-size: var(--fs-hero);
-		font-weight: 800;
-		line-height: 0.98;
-		letter-spacing: -0.045em;
-	}
-
-	.tagline {
-		margin-top: 1.25rem;
-		max-width: 22ch;
-		color: var(--text);
-		font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
-		font-weight: 600;
-		line-height: 1.25;
-		letter-spacing: -0.025em;
-	}
-
-	.intro {
-		margin-top: 1.25rem;
-		max-width: 56ch;
-		color: var(--text-muted);
-		font-size: var(--fs-lead);
-	}
-
-	.hero-copy .btn-row {
-		margin-top: 2rem;
-	}
-
-	.socials {
-		display: flex;
-		gap: 0.4rem;
-		margin: 1.75rem 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.socials a {
-		display: grid;
-		place-items: center;
-		width: 42px;
-		height: 42px;
-		border: 1px solid var(--line);
-		border-radius: 50%;
-		color: var(--text-muted);
-		transition: color 0.2s, border-color 0.2s, background-color 0.2s;
-	}
-
-	.socials a:hover {
-		border-color: var(--accent-line);
-		background: var(--accent-soft);
-		color: var(--accent-strong);
-	}
-
-	/* What I do */
-	.focus-panel {
-		padding: clamp(1.25rem, 3vw, 1.85rem);
-		box-shadow: var(--shadow-lg);
-	}
-
-	.focus-label {
-		margin-bottom: 0.5rem;
-		color: var(--text-faint);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-	}
-
-	.focus-list {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.focus-list li {
-		display: flex;
-		gap: 1rem;
-		padding-block: 1.15rem;
-	}
-
-	.focus-list li + li {
-		border-top: 1px solid var(--line);
-	}
-
-	.focus-list li:last-child {
-		padding-bottom: 0.25rem;
-	}
-
-	.focus-icon {
-		display: grid;
-		flex: none;
-		place-items: center;
-		width: 42px;
-		height: 42px;
-		border: 1px solid var(--accent-line);
-		border-radius: 12px;
-		background: var(--accent-soft);
-		color: var(--accent);
-	}
-
-	.focus-list h3 {
-		font-size: 1.05rem;
-		font-weight: 700;
-	}
-
-	.focus-list p {
-		margin-top: 0.3rem;
-		color: var(--text-muted);
-		font-size: 0.925rem;
-		line-height: 1.6;
-	}
-
-	@media (max-width: 960px) {
-		.hero-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.tagline {
-			max-width: 28ch;
-		}
-	}
-
-	/* ---------- Projects & blog grids ---------- */
-	.short-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.25rem;
-		margin-top: 1.25rem;
-	}
-
-	.article-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem;
-	}
-
-	@media (max-width: 1024px) {
-		.article-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		/* Three posts in two columns: the third one spans the row. */
-		.article-grid > :global(:last-child:nth-child(odd)) {
-			grid-column: 1 / -1;
-		}
-	}
-
-	@media (max-width: 700px) {
-		.short-grid,
-		.article-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	/* ---------- About ---------- */
-	.about-grid {
+	.hero-grid, .split, .featured {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-		align-items: start;
-		gap: clamp(2rem, 5vw, 4.5rem);
-	}
-
-	.about-copy > p {
-		margin-top: 1.25rem;
-		color: var(--text-soft);
-		font-size: 1.05rem;
-	}
-
-	.facts {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1px;
-		margin: 2rem 0 0;
-		overflow: hidden;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--line);
-	}
-
-	.facts div {
-		padding: 1rem 1.1rem;
-		background: var(--bg);
-	}
-
-	.facts dt {
-		display: flex;
 		align-items: center;
-		gap: 0.45rem;
-		color: var(--text-faint);
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
+		gap: clamp(2rem, 5vw, 5rem);
 	}
 
-	.facts dt :global(svg) {
-		color: var(--accent);
-	}
-
-	.facts dd {
-		margin: 0.35rem 0 0;
-		color: var(--text);
-		font-size: 0.95rem;
-		font-weight: 500;
-	}
-
-	.toolbox {
-		padding: clamp(1.5rem, 3vw, 2rem);
-	}
-
-	.toolbox h3 {
-		font-size: 1.15rem;
-		font-weight: 700;
-	}
-
-	.group {
-		margin-top: 1.4rem;
-	}
-
-	.group h4 {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin-bottom: 0.7rem;
+	.hero-grid { position: relative; padding-block: clamp(3rem, 6vw, 5.5rem); gap: 2rem; }
+	.status, .writing-meta, .usage p {
+		font: 500 0.78rem/1.6 var(--font-mono);
 		color: var(--text-muted);
-		font-size: 0.85rem;
+	}
+
+	.status { display: flex; align-items: center; gap: 0.8rem; color: var(--text-soft); }
+	.status::before {
+		content: '';
+		width: 8px;
+		height: 8px;
+		flex: none;
+		border-radius: 50%;
+		background: var(--green);
+		box-shadow: 0 0 0 5px var(--green-soft);
+	}
+
+	.intro h1 {
+		font-size: clamp(2.5rem, 5.15vw, 4.28rem);
+		letter-spacing: -0.06em;
+		font-weight: 800;
+		margin: 1.3rem 0 0.35rem;
+		line-height: 1.1;
+	}
+
+	.role {
+		color: var(--accent-strong);
+		font-size: clamp(1.3rem, 2.2vw, 1.9rem);
 		font-weight: 600;
+		letter-spacing: -0.035em;
+		line-height: 1.25;
 	}
 
-	.group h4 :global(svg) {
-		color: var(--accent);
-	}
-
-	@media (max-width: 900px) {
-		.about-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	@media (max-width: 480px) {
-		.facts {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	/* ---------- Blog fallback ---------- */
-	.writing-fallback {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem 2rem;
-		padding: 1.5rem 1.75rem;
+	.lead, .featured p, .split p, .contributions, .skills dd {
 		color: var(--text-muted);
+		line-height: 1.7;
+		margin: 1rem 0 0;
+	}
+
+	.lead { font-size: clamp(1rem, 1.35vw, 1.15rem); max-width: 51ch; margin-top: 1.25rem; }
+	.btn-row { margin-top: 1.75rem; }
+	.profiles, .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.4rem; }
+	.profiles a { display: flex; align-items: center; gap: 0.45rem; color: var(--text-muted); text-decoration: none; }
+	.profiles a:hover, .writing a:hover { color: var(--accent); }
+	.profiles, .actions { font-size: 0.9rem; }
+	#projects { background: var(--bg-raised); border-block: 1px solid var(--line); }
+	.featured { padding-block: clamp(2.5rem, 4vw, 4rem); }
+	.featured h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); }
+	.usage dl { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0; }
+	.usage dl div { display: flex; flex-direction: column-reverse; gap: 0.3rem; }
+	.usage dd { margin: 0; font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; }
+	.usage dt { color: var(--text-soft); font-size: 0.92rem; }
+	.usage dt a { display: inline-flex; align-items: center; gap: 0.2rem; color: inherit; text-decoration: none; }
+	.usage dt a:hover, .usage dt :global(svg) { color: var(--accent); }
+	.usage p { font-size: 0.73rem; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+	.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+	.contributions { margin-top: 1.75rem; }
+	.split { align-items: start; grid-template-columns: 0.85fr 1.15fr; }
+	.split .link-arrow { margin-top: 1.5rem; }
+	.skills { margin: 0; }
+	.skills div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; }
+	.skills dd { margin: 0; }
+	.skills dt { font-weight: 600; }
+	.writing a, .skills div { padding: 1rem 0; border-bottom: 1px solid var(--line-strong); }
+	.writing a:first-child, .skills div:first-child { padding-top: 0; }
+	.writing a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--text); text-decoration: none; font-weight: 600; }
+	.writing :global(svg) { color: var(--accent); }
+	.writing-meta { display: block; margin-bottom: 0.25rem; }
+
+	@media (max-width: 940px) {
+		.projects, .split { grid-template-columns: 1fr; }
+		.hero-grid, .featured { grid-template-columns: 1fr; max-width: 700px; }
+		.hero-grid { padding-block: 3rem 2rem; }
+		.hero { background: radial-gradient(ellipse 90% 50% at 50% 75%, #12251f, transparent); }
+		.dot-grid { mask-image: linear-gradient(transparent 25%, black); }
+		.intro h1 { font-size: clamp(2rem, 10.6vw, 4.35rem); }
+		.role { font-size: clamp(1.25rem, 5.9vw, 1.9rem); }
+	}
+
+	@media (max-width: 540px) {
+		.status { font-size: 0.7rem; }
+		.btn-row .btn { font-size: 0.875rem; padding-inline: 0.9rem; }
+		.profiles, .actions { gap: 0.75rem 1rem; font-size: 0.84rem; }
+		.usage dt { font-size: 0.75rem; }
+		.usage p { font-size: 0.67rem; }
+		.skills div { grid-template-columns: 1fr; gap: 0.25rem; }
 	}
 </style>

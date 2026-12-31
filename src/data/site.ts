@@ -1,6 +1,6 @@
 export const site = {
 	name: 'Maurer Krisztián',
-	role: 'Full-stack developer',
+	role: 'Full-Stack Software Engineer',
 	location: 'Hungary',
 	email: 'maurerkrisztian@gmail.com',
 	phone: '+36 30 663 2363',
@@ -8,7 +8,7 @@ export const site = {
 	cv: '/assets/cv.pdf',
 	url: 'https://maurerkrisztian.com',
 	description:
-		'Maurer Krisztián is a full-stack TypeScript developer from Hungary who builds web applications (Node.js and NestJS APIs, Angular and React front-ends) and AI agents with tool calling, MCP servers and open-source models.',
+		'Full-stack software engineer in Hungary with three years of remote experience. I build Node.js and NestJS services, AI assistants and tools for testing 100+ apps.',
 };
 
 export const socials = [
@@ -22,8 +22,9 @@ export const socials = [
 ] as const;
 
 export const navLinks = [
-	{ href: '/#projects', label: 'Projects' },
+	{ href: '/project/perfboard-designer/', label: 'Perfboard Designer' },
+	{ href: '/#open-source', label: 'Projects' },
 	{ href: '/#experience', label: 'Experience' },
-	{ href: '/blog', label: 'Blog' },
+	{ href: '/#blog', label: 'Writing' },
 	{ href: '/contact', label: 'Contact' },
 ];

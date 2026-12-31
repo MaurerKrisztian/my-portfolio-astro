@@ -5,11 +5,10 @@ import type { Article } from '../lib/devto';
 
 export interface Props {
 	article: Article;
-	pinned?: boolean;
 	headingLevel?: 'h2' | 'h3';
 }
 
-const { article, pinned = false, headingLevel = 'h3' } = Astro.props;
+const { article, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 ---
 
@@ -20,7 +19,6 @@ const Heading = headingLevel;
 			<Icon name="file" size={28} />
 		</div>
 		{article.cover && <img src={article.cover} alt="" width="1000" height="420" loading="lazy" decoding="async" />}
-		{pinned && <span class="pinned">Pinned</span>}
 	</div>
 	<div class="body">
 		{(article.publishedAt || article.readingTime > 0) && (
@@ -98,20 +96,6 @@ const Heading = headingLevel;
 		display: grid;
 		place-items: center;
 		color: var(--accent);
-	}
-
-	.pinned {
-		position: absolute;
-		top: 0.75rem;
-		left: 0.75rem;
-		padding: 0.25em 0.6em;
-		border-radius: 999px;
-		background: rgba(11, 13, 17, 0.85);
-		color: var(--accent-strong);
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 	}
 
 	.body {

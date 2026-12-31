@@ -1,142 +1,389 @@
 [
 	{
-		"title": "Do you need side projects?",
-		"description": "Personal projects help you learn skills you didn't know you needed and they give you a chance to...",
-		"url": "https://dev.to/maurerkrisztian/do-you-need-side-projects-2n26",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--Vf7aBOWx--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/rlkt5rlvr9fnamhaem28.jpg",
-		"reactions": 43
+		"id": 2143860,
+		"title": "Understanding Neural Networks: A Simple Interactive Visualization ⚙️",
+		"description": "As I dove deeper into neural networks and machine learning, I often found myself wondering, \"How does...",
+		"url": "https://dev.to/maurerkrisztian/understanding-neural-networks-a-simple-interactive-visualization-4pi8",
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fdkucsbdpczh93xx6ttb0.png",
+		"publishedAt": "2024-12-07T19:09:24Z",
+		"readingTime": 1,
+		"reactions": 9,
+		"tags": [
+			"machinelearning",
+			"ai",
+			"tutorial"
+		]
 	},
 	{
+		"id": 2019502,
+		"title": "Alien Invasion: Developer's Call",
+		"description": "This is a submission for the Web Game Challenge, Build a Game: Alien Edition           What I...",
+		"url": "https://dev.to/maurerkrisztian/web-game-challenge-alien-invasion-developers-call-13gn",
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fpzl384b4roonoecctpgf.gif",
+		"publishedAt": "2024-09-29T16:32:51Z",
+		"readingTime": 3,
+		"reactions": 1,
+		"tags": [
+			"devchallenge",
+			"gamechallenge",
+			"gamedev",
+			"webdev"
+		]
+	},
+	{
+		"id": 1897178,
+		"title": "Generating training data with OpenAI function calling",
+		"description": "As I delve into the fields of Machine Learning and AI, it's clear that the quality of training data...",
+		"url": "https://dev.to/maurerkrisztian/generating-training-data-with-openai-function-calling-2c7l",
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Flujvmhbqmh74dw5ecfcd.png",
+		"publishedAt": "2024-06-22T22:26:55Z",
+		"readingTime": 5,
+		"reactions": 12,
+		"tags": [
+			"ai",
+			"machinelearning",
+			"javascript",
+			"openai"
+		]
+	},
+	{
+		"id": 1789108,
+		"title": "Automate Your Node.js Version Switching",
+		"description": "Imagine you're working on a project using Node.js. But suddenly, your project doesn't work. After...",
+		"url": "https://dev.to/maurerkrisztian/automate-your-nvm-version-switching-1fb9",
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8uh5czy7eftyit9an4s7.jpg",
+		"publishedAt": "2024-03-13T12:45:50Z",
+		"readingTime": 3,
+		"reactions": 5,
+		"tags": [
+			"node",
+			"javascript",
+			"webdev",
+			"programming"
+		]
+	},
+	{
+		"id": 1785199,
+		"title": "Make the OpenAI Function Calling Work Better and Cheaper with a Two-Step Function Call 🚀",
+		"description": "I tried using OpenAI's feature for running local functions in a project with many functions. It...",
+		"url": "https://dev.to/maurerkrisztian/make-the-openai-function-calling-work-better-and-cheaper-with-a-two-step-function-call-1p96",
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F32l0rrjrv027hzxcajba.png",
+		"publishedAt": "2024-03-10T10:55:50Z",
+		"readingTime": 4,
+		"reactions": 26,
+		"tags": [
+			"llm",
+			"openai",
+			"ai",
+			"javascript"
+		]
+	},
+	{
+		"id": 1614636,
+		"title": "Who Ate My Disk Space? It's \"node_modules\" Again! 🕵️‍♂️",
+		"description": "Hey there! If you've used Node.js, you've probably seen the node_modules folder. It's where all the...",
+		"url": "https://dev.to/maurerkrisztian/who-ate-my-disk-space-its-nodemodules-again-23dp",
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Flh9es6k6kmeer5o559wp.png",
+		"publishedAt": "2023-09-28T15:17:16Z",
+		"readingTime": 2,
+		"reactions": 24,
+		"tags": [
+			"node",
+			"javascript",
+			"webdev",
+			"programming"
+		]
+	},
+	{
+		"id": 1533349,
 		"title": "Perfboard Designer in Html Canvas And The Underlying Solutions In My Project",
 		"description": "If you're an electronics hobbyist like me, you might have faced a common problem. After designing a...",
 		"url": "https://dev.to/maurerkrisztian/delve-into-html-canvas-the-underlying-solutions-in-my-project-18a",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--0ZHd2f89--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/1msy2m042mqqzhj6r3ru.png",
-		"reactions": 3
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F1msy2m042mqqzhj6r3ru.png",
+		"publishedAt": "2023-07-11T19:45:10Z",
+		"readingTime": 11,
+		"reactions": 21,
+		"tags": [
+			"tutorial",
+			"webdev",
+			"typescript",
+			"javascript"
+		]
 	},
 	{
-		"title": "📕 Unlock Side Project Potential: 1. Introduction",
-		"description": "Hey everyone! Thanks to the amazing feedback I received for my last post on side projects, I've...",
-		"url": "https://dev.to/maurerkrisztian/unlock-side-project-potential-1-introduction-3g4b",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--h80IXYcl--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/0tin5lmnlzl4c3h6l08h.png",
-		"reactions": 6
-	},
-	{
+		"id": 1476811,
 		"title": "What is it like to be a software developer?",
 		"description": "I am writing this article for beginners who are not yet aware of what awaits them. I hope it will...",
 		"url": "https://dev.to/maurerkrisztian/what-is-it-like-to-be-a-software-developer-2ihg",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--riFdx1fM--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/8zstb1srtepk37bmtp64.jpg",
-		"reactions": 45
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8zstb1srtepk37bmtp64.jpg",
+		"publishedAt": "2023-05-22T20:15:48Z",
+		"readingTime": 4,
+		"reactions": 51,
+		"tags": [
+			"programming",
+			"javascript",
+			"webdev",
+			"developers"
+		]
 	},
 	{
+		"id": 1453314,
 		"title": "AI-Powered GitHub Issue Management 🦾",
-		"description": "What I built I have developed an innovative GitHub Action that enhances GitHub issues with...",
+		"description": "What I built   I have developed an innovative GitHub Action that enhances GitHub issues with...",
 		"url": "https://dev.to/maurerkrisztian/building-an-innovative-ai-tool-to-revolutionize-github-issues-management-14bb",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--pA06rS8Y--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/op878vdqdufiwjk1p5jc.png",
-		"reactions": 12
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fop878vdqdufiwjk1p5jc.png",
+		"publishedAt": "2023-05-14T15:06:48Z",
+		"readingTime": 6,
+		"reactions": 20,
+		"tags": [
+			"githubhack23",
+			"programming",
+			"githubactions",
+			"javascript"
+		]
 	},
 	{
+		"id": 1450040,
 		"title": "Improve GitHub issues with AI 🦾",
 		"description": "I would like to share the progress of my GitHub + DEV 2023 Hackathon project and receive feedback....",
 		"url": "https://dev.to/maurerkrisztian/improve-github-issues-with-ai-4lam",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--VBrSdxa_--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/rspxs7kn5khr9ax5upnq.png",
-		"reactions": 9
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frspxs7kn5khr9ax5upnq.png",
+		"publishedAt": "2023-04-27T13:23:11Z",
+		"readingTime": 1,
+		"reactions": 9,
+		"tags": [
+			"githubhack23",
+			"javascript",
+			"ai",
+			"productivity"
+		]
 	},
 	{
+		"id": 1366962,
 		"title": "Hello world in electornics",
 		"description": "I started to get interested in hobby electronics alongside programming a while ago. I think the two...",
 		"url": "https://dev.to/maurerkrisztian/hello-world-in-electornics-3kp7",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--qQbrHZY2--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/b3i1e3l7nnqxzhdwt41g.jpeg",
-		"reactions": 3
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fb3i1e3l7nnqxzhdwt41g.jpeg",
+		"publishedAt": "2023-03-10T18:29:04Z",
+		"readingTime": 5,
+		"reactions": 3,
+		"tags": [
+			"gratitude"
+		]
 	},
 	{
+		"id": 1277312,
 		"title": "Dockerize fullstack application and automate releases 🚀",
 		"description": "You've probably come across an open-source full-stack project that you wanted to try out, but it was...",
 		"url": "https://dev.to/maurerkrisztian/make-your-full-stack-project-accessible-to-other-483p",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--t8vu4f4E--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/x3eyyi1xr1u9v5iv0eyl.jpg",
-		"reactions": 4
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fx3eyyi1xr1u9v5iv0eyl.jpg",
+		"publishedAt": "2022-11-29T18:58:26Z",
+		"readingTime": 5,
+		"reactions": 4,
+		"tags": [
+			"devops",
+			"programming",
+			"opensource",
+			"tutorial"
+		]
 	},
 	{
+		"id": 1245921,
 		"title": "My DI container ✨ type-chef-di",
 		"description": "I would like to learn more about how frameworks and DI containers work, so I wrote one myself from...",
 		"url": "https://dev.to/maurerkrisztian/my-di-container-type-chef-di-23ol",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--2yTziGuQ--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/euwbjy86j57ayzic71l3.png",
-		"reactions": 11
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Feuwbjy86j57ayzic71l3.png",
+		"publishedAt": "2022-11-13T16:13:48Z",
+		"readingTime": 4,
+		"reactions": 11,
+		"tags": [
+			"typescript",
+			"programming",
+			"tutorial",
+			"opensource"
+		]
 	},
 	{
+		"id": 1241545,
 		"title": "🔨 Useful lib workflows with GitHub actions",
 		"description": "If you are a lib maintainer GitHub actions makes your life easier. In this article I will write about...",
 		"url": "https://dev.to/maurerkrisztian/useful-lib-workflows-with-github-actions-3k01",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--9Pa9XykO--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/bhr0jx1596wpm0errpjf.png",
-		"reactions": 16
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fbhr0jx1596wpm0errpjf.png",
+		"publishedAt": "2022-11-03T14:52:03Z",
+		"readingTime": 3,
+		"reactions": 16,
+		"tags": [
+			"typescript",
+			"programming",
+			"devops",
+			"github"
+		]
 	},
 	{
+		"id": 1182253,
 		"title": "Too many Chrome tabs 😩💣",
 		"description": "You're probably also struggling with too many tabs and you don't close them because you might need...",
 		"url": "https://dev.to/maurerkrisztian/too-many-chrome-tabs-57a2",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--LbK1qmq9--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/9x3d1vn0q0u8hk5agu64.jpg",
-		"reactions": 11
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9x3d1vn0q0u8hk5agu64.jpg",
+		"publishedAt": "2022-09-02T15:32:47Z",
+		"readingTime": 2,
+		"reactions": 11,
+		"tags": [
+			"webdev",
+			"productivity",
+			"programming"
+		]
 	},
 	{
+		"id": 1180938,
 		"title": "Why we need backend and forntend?",
 		"description": "Many beginner web developers do not understand the difference between the backend and the frontend,...",
 		"url": "https://dev.to/maurerkrisztian/why-we-need-backend-and-forntend-454k",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--zphuzQte--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/bai4bn50tfy6phiink1h.jpg",
-		"reactions": 8
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fbai4bn50tfy6phiink1h.jpg",
+		"publishedAt": "2022-09-01T14:35:39Z",
+		"readingTime": 2,
+		"reactions": 9,
+		"tags": [
+			"webdev",
+			"javascript",
+			"programming"
+		]
 	},
 	{
+		"id": 1178705,
+		"title": "Do you need side projects?",
+		"description": "Personal projects help you learn skills you didn't know you needed and they give you a chance to...",
+		"url": "https://dev.to/maurerkrisztian/do-you-need-side-projects-2n26",
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frlkt5rlvr9fnamhaem28.jpg",
+		"publishedAt": "2022-08-29T15:38:00Z",
+		"readingTime": 3,
+		"reactions": 43,
+		"tags": [
+			"sideprojects",
+			"productivity",
+			"programming",
+			"webdev"
+		]
+	},
+	{
+		"id": 1176986,
 		"title": "Frontend developer roadmap for beginners",
 		"description": "Frontend web development is the best starting point for a beginner. There are many job...",
 		"url": "https://dev.to/maurerkrisztian/frontend-developer-roadmap-for-beginners-15c4",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--Fm3sbTKN--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/2f1jfrrvzioo7ijhaviv.jpg",
-		"reactions": 28
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F2f1jfrrvzioo7ijhaviv.jpg",
+		"publishedAt": "2022-08-26T20:47:00Z",
+		"readingTime": 4,
+		"reactions": 30,
+		"tags": [
+			"webdev",
+			"javascript",
+			"beginners",
+			"programming"
+		]
 	},
 	{
+		"id": 1164073,
 		"title": "What happens when you reach the max score in chrome dino game? 🤔",
 		"description": "You are probably familiar with the chrome dino game, and you have probably asked what happens at the...",
 		"url": "https://dev.to/maurerkrisztian/what-happens-when-you-reach-the-max-score-in-chrome-dino-game-53kl",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--kiEaAqmW--/c_imagga_scale,f_auto,fl_progressive,h_420,q_66,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/dixku0ichoooj90ieqk4.gif",
-		"reactions": 26
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fdixku0ichoooj90ieqk4.gif",
+		"publishedAt": "2022-08-10T16:19:00Z",
+		"readingTime": 1,
+		"reactions": 28,
+		"tags": [
+			"javascript"
+		]
 	},
 	{
+		"id": 1161356,
 		"title": "[css] Responsive cards",
 		"description": "It often happens that a set of cards needs to be made responsive, here is a simple...",
 		"url": "https://dev.to/maurerkrisztian/css-responsive-cards-2glh",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--11WVTAmv--/c_imagga_scale,f_auto,fl_progressive,h_420,q_66,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/l3axit8yioly582o78ay.gif",
-		"reactions": 19
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fl3axit8yioly582o78ay.gif",
+		"publishedAt": "2022-08-07T10:49:00Z",
+		"readingTime": 1,
+		"reactions": 19,
+		"tags": [
+			"css",
+			"webdev",
+			"tutorial"
+		]
 	},
 	{
+		"id": 1152124,
 		"title": "Bouncing Shapes Background With Canvas",
 		"description": "The goal of this project is to make a cool background with randomized shapes and to be...",
 		"url": "https://dev.to/maurerkrisztian/bouncing-shapes-background-with-canvas-30pf",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--i4acNY8a--/c_imagga_scale,f_auto,fl_progressive,h_420,q_66,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/vnyucig4kesyd64a28an.gif",
-		"reactions": 16
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvnyucig4kesyd64a28an.gif",
+		"publishedAt": "2022-07-27T15:46:00Z",
+		"readingTime": 3,
+		"reactions": 16,
+		"tags": [
+			"javascript",
+			"typescript",
+			"canvas",
+			"webdev"
+		]
 	},
 	{
+		"id": 1148769,
 		"title": "Image Animation when Scrolling",
-		"description": "Code: https://github.com/MaurerKrisztian/Scroll_Image_Animation Demo:...",
+		"description": "Code: https://github.com/MaurerKrisztian/Scroll_Image_Animation  Demo:...",
 		"url": "https://dev.to/maurerkrisztian/image-animation-when-scrolling-3ikp",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--7RbQcUXM--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/vw7jdrhh84hzb4bhv6zm.png",
-		"reactions": 7
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvw7jdrhh84hzb4bhv6zm.png",
+		"publishedAt": "2022-07-22T13:05:00Z",
+		"readingTime": 1,
+		"reactions": 7,
+		"tags": [
+			"javascript",
+			"animate",
+			"image"
+		]
 	},
 	{
+		"id": 1147990,
 		"title": "Typesafe multiple return types based on parameter value with Typescript.",
 		"description": "Typescipt types and runtime values are two separate levels, basically writing typescript conditions...",
 		"url": "https://dev.to/maurerkrisztian/typesafe-multiple-return-types-wuith-typescript-54j9",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--F0w5Ztgo--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/6t9soz4hgvcgku54uhr2.png",
-		"reactions": 9
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F6t9soz4hgvcgku54uhr2.png",
+		"publishedAt": "2022-07-21T17:16:00Z",
+		"readingTime": 2,
+		"reactions": 13,
+		"tags": [
+			"typescript",
+			"magic"
+		]
 	},
 	{
+		"id": 1147428,
 		"title": "Youtube downloader (cli wrapper)",
 		"description": "You have probably already come across a YouTube video download site, in this article I will show...",
 		"url": "https://dev.to/maurerkrisztian/youtube-downloader-cli-wrapper-2h61",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--ea8rJNCA--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/xkrko3xbl0468aw9raem.png",
-		"reactions": 29
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fxkrko3xbl0468aw9raem.png",
+		"publishedAt": "2022-07-21T12:57:00Z",
+		"readingTime": 3,
+		"reactions": 39,
+		"tags": [
+			"websockets",
+			"vue",
+			"node",
+			"typescript"
+		]
 	},
 	{
+		"id": 1146142,
 		"title": "Email template service",
 		"description": "If we are developing a more serious app, we will probably use some kind of email notification or...",
 		"url": "https://dev.to/maurerkrisztian/email-template-service-5mj",
-		"cover": "https://res.cloudinary.com/practicaldev/image/fetch/s--MCaBOjw8--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/67d7nnqoa4i9uue7qlkm.png",
-		"reactions": 4
+		"cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F67d7nnqoa4i9uue7qlkm.png",
+		"publishedAt": "2022-07-20T20:01:00Z",
+		"readingTime": 2,
+		"reactions": 6,
+		"tags": [
+			"typescript",
+			"email",
+			"microservices",
+			"tempalte"
+		]
 	}
 ]

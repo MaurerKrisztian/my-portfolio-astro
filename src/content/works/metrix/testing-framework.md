@@ -1,9 +1,9 @@
 ---
-title: Testing framework
+title: End-to-end testing environment
 icon: check
-description: An in-house testing framework, created from the ground up.
-tags: [Testing, Test automation]
-order: 3
+description: A common framework and pipelines for 100+ applications. I configured, wrote and ran tests, including visual checks and tests with AI agents.
+tags: [End-to-end testing, Visual testing, AI agents]
+order: 2
 ---
 
-An in-house testing framework, created from the ground up.
+A common framework and pipelines for 100+ applications. I configured, wrote and ran tests, including visual checks and tests with AI agents.

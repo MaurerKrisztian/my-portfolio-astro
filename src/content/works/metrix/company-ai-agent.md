@@ -1,9 +1,9 @@
 ---
-title: Company AI agent
+title: Internal AI agent harness
 icon: bot
-description: The company's internal AI agent, built on top of a locally hosted model and Claude.
-tags: [AI agents, Local LLM, Claude]
-order: 1
+description: The assistant uses GitLab sign-in, a map of the repositories and project-specific instructions to find code and check issues, deployments and site settings.
+tags: [AI agents, GitLab, MCP]
+order: 3
 ---
 
-The company's internal AI agent, built on top of a locally hosted model and Claude.
+The assistant uses GitLab sign-in, a map of the repositories and project-specific instructions to find code and check issues, deployments and site settings.

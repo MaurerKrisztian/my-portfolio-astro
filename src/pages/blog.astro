@@ -1,100 +1,16 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import { getArticles, DEVTO_PROFILE } from '../lib/devto';
-
-const articles = await getArticles();
+import { DEVTO_PROFILE } from '../lib/devto';
 ---
 
-<BaseLayout
-	title="Blog | Maurer Krisztián"
-	description="The blog of Maurer Krisztián: posts about side projects, TypeScript, AI tooling and web development."
->
-	<header class="page-head">
-		<div class="container">
-			<span class="eyebrow">Blog</span>
-			<h1>Blog</h1>
-			<p class="section-lead">
-				Posts about what I build and learn: side projects, TypeScript, AI tooling and the occasional deep
-				dive. Published on DEV.
-			</p>
-			<div class="btn-row">
-				<a class="btn btn--ghost btn--sm" href={DEVTO_PROFILE} target="_blank" rel="noopener">
-					<Icon name="devto" size={16} /> Follow on DEV
-				</a>
-			</div>
-		</div>
-	</header>
-
-	<section class="section">
-		<div class="container">
-			{articles.length > 0 ? (
-				<div class="grid">
-					{articles.map((article, index) => <ArticleCard article={article} pinned={index === 0} headingLevel="h2" />)}
-				</div>
-			) : (
-				<div class="fallback card">
-					<Icon name="file" size={28} />
-					<p>
-						The article list couldn't be loaded when this page was built. You can read everything on
-						<a href={DEVTO_PROFILE} target="_blank" rel="noopener">my DEV profile</a>.
-					</p>
-				</div>
-			)}
-		</div>
-	</section>
-</BaseLayout>
-
-<style>
-	.page-head {
-		padding-block: clamp(48px, 8vw, 96px) 0;
-		background: radial-gradient(800px 400px at 85% 0%, rgba(243, 166, 91, 0.08), transparent 70%);
-	}
-
-	h1 {
-		margin-top: 0.85rem;
-		font-size: var(--fs-hero);
-		font-weight: 800;
-		line-height: 1;
-		letter-spacing: -0.045em;
-	}
-
-	.btn-row {
-		margin-top: 1.75rem;
-	}
-
-	.section {
-		padding-top: clamp(40px, 6vw, 64px);
-	}
-
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem;
-	}
-
-	.fallback {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		padding: 1.5rem 1.75rem;
-		color: var(--text-muted);
-	}
-
-	.fallback :global(svg) {
-		color: var(--accent);
-	}
-
-	@media (max-width: 1024px) {
-		.grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 640px) {
-		.grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Writing on DEV | Maurer Krisztián</title>
+		<meta name="robots" content="noindex" />
+		<meta http-equiv="refresh" content={`0; url=${DEVTO_PROFILE}`} />
+		<link rel="canonical" href={DEVTO_PROFILE} />
+	</head>
+	<body>
+		<p>Read <a href={DEVTO_PROFILE}>all posts on DEV</a>.</p>
+	</body>
+</html>

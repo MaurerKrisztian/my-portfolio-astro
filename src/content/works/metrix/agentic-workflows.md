@@ -1,9 +1,9 @@
 ---
-title: Agentic workflows
+title: Agent evaluation harness
 icon: nodes
-description: Agentic workflows in which LLMs plan multi-step tasks and carry them out through tools.
-tags: [Agentic workflows, LLMs, Tool calling]
-order: 2
+description: I built a harness that tests agents on read-only tasks using our codebase and GitLab issues. It checks required content and formatting and records context usage and response time.
+tags: [Agent evaluation, Local models, GitLab]
+order: 8
 ---
 
-Agentic workflows in which LLMs plan multi-step tasks and carry them out through tools.
+I built a harness that tests agents on read-only tasks using our codebase and GitLab issues. It checks required content and formatting and records context usage and response time.

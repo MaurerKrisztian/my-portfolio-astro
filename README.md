@@ -20,11 +20,14 @@ npm run preview  # serve dist/
 | --- | --- |
 | Name, contact details, social links, navigation | `src/data/site.ts` |
 | Project cards (home page) | `src/data/projects.ts` |
+| Downloadable CV | `public/assets/cv.pdf` (check the contact details against `src/data/site.ts`) |
+| Perfboard Designer adoption figures | Dated `usage` snapshot in `src/lib/perfboard.ts` |
 | Jobs on the Experience timeline | `src/data/experience.ts` |
 | Work projects shown under a job | `src/content/works/metrix/*.md` (`order` sets the order) |
 | Project write-ups | `src/pages/project/**/*.md` (layout: `src/layouts/project.astro`) |
 | Perfboard Designer case study | `src/pages/project/perfboard-designer.astro` |
-| Perfboard Designer "open in editor" boards | `src/data/perfboard-examples/*.json`; share links are generated at build time by `src/lib/perfboard.ts` |
-| Blog posts | fetched from the DEV API at build time (`src/lib/devto.ts`); if DEV is unreachable, `src/data/articles-snapshot.json` is used instead |
+| Perfboard Designer examples | `exampleBoards` in `src/lib/perfboard.ts` uses the editor’s example IDs for Open and Run. Matching SVGs live in `public/assets/project/perfboard-designer/examples/`. The Arduino and embedded stripboard demos use `src/data/perfboard-examples/*.json`. |
+| Selected writing | Edit `featured` in `src/lib/devto.ts` to choose the DEV article IDs, topics and display titles in homepage order. The build falls back to `src/data/articles-snapshot.json` if DEV is unreachable. |
+| All posts | The homepage links directly to the DEV profile. `src/pages/blog.astro` redirects old bookmarks there. |
 | Colours, type and shared styles | `src/styles/global.scss` |
 | Sitemap | `src/pages/sitemap-index.xml.ts` and `sitemap-0.xml.ts` |
